@@ -1,0 +1,116 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1200
+    },
+    "failed": [],
+    "metrics": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 9332,
+      "imgs": [
+        {
+          "src": "assets/project-hero.jpg",
+          "ok": true,
+          "w": 1800,
+          "h": 1120
+        },
+        {
+          "src": "assets/project-main-rice.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 900
+        },
+        {
+          "src": "assets/project-dakeng-reservoir.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 780
+        },
+        {
+          "src": "assets/project-castle-shangpai.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 780
+        },
+        {
+          "src": "assets/project-lotus.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 820
+        },
+        {
+          "src": "assets/project-dakeng-greenway.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 820
+        },
+        {
+          "src": "assets/project-rice-water.jpg",
+          "ok": true,
+          "w": 900,
+          "h": 1200
+        }
+      ]
+    }
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 900
+    },
+    "failed": [],
+    "metrics": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 17062,
+      "imgs": [
+        {
+          "src": "assets/project-hero.jpg",
+          "ok": true,
+          "w": 1800,
+          "h": 1120
+        },
+        {
+          "src": "assets/project-main-rice.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 900
+        },
+        {
+          "src": "assets/project-dakeng-reservoir.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 780
+        },
+        {
+          "src": "assets/project-castle-shangpai.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 780
+        },
+        {
+          "src": "assets/project-lotus.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 820
+        },
+        {
+          "src": "assets/project-dakeng-greenway.jpg",
+          "ok": true,
+          "w": 1400,
+          "h": 820
+        },
+        {
+          "src": "assets/project-rice-water.jpg",
+          "ok": true,
+          "w": 900,
+          "h": 1200
+        }
+      ]
+    }
+  }
+]

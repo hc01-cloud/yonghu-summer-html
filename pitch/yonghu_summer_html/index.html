@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>凤驰山湖·夏日活动集｜2026暑假活动方案</title>
+  <style>
+    :root {
+      --ink: #263327;
+      --soft-ink: #5c6c5c;
+      --paper: #fffdf3;
+      --canvas: #f6eedb;
+      --sand: #e8d8b5;
+      --green: #3f6e42;
+      --moss: #78935e;
+      --orange: #d77831;
+      --amber: #f1b75c;
+      --lake: #4f91a8;
+      --dark: #18251e;
+      --line: rgba(84, 78, 55, .18);
+      --shadow: 0 24px 80px rgba(46, 60, 42, .18);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 243, .42), rgba(246, 238, 219, .96) 38%, #f6eedb),
+        var(--canvas);
+      letter-spacing: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1180px, calc(100vw - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(246, 238, 219, .82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, var(--green), var(--orange), var(--lake), var(--green));
+      box-shadow: inset 0 0 0 7px var(--paper);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--soft-ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero {
+      min-height: 820px;
+      display: grid;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(246, 238, 219, .98) 0%, rgba(246, 238, 219, .88) 36%, rgba(246, 238, 219, .18) 62%, rgba(246, 238, 219, 0) 100%),
+        linear-gradient(180deg, rgba(24, 37, 30, .12), rgba(24, 37, 30, .34));
+      pointer-events: none;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .96;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 560px) minmax(280px, 1fr);
+      gap: 48px;
+      align-items: end;
+      padding: 96px 0 78px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: clamp(54px, 8vw, 96px);
+      line-height: .95;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      max-width: 520px;
+      color: var(--green);
+      font-size: clamp(21px, 2.2vw, 30px);
+      line-height: 1.5;
+      font-weight: 800;
+    }
+
+    .hero-meta {
+      display: grid;
+      gap: 12px;
+      margin-top: 64px;
+      color: var(--soft-ink);
+      font-size: 17px;
+      line-height: 1.7;
+      font-weight: 650;
+    }
+
+    .hero-panel {
+      align-self: end;
+      justify-self: end;
+      width: min(450px, 100%);
+      padding: 24px;
+      border: 1px solid rgba(255, 253, 243, .5);
+      background: rgba(255, 253, 243, .78);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-panel h2 {
+      margin-bottom: 16px;
+      color: var(--green);
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .hero-panel p {
+      margin-bottom: 0;
+      color: var(--soft-ink);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .section {
+      padding: 92px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) minmax(0, 1fr);
+      gap: 64px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: var(--orange);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .section h2 {
+      margin-bottom: 0;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--soft-ink);
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 220px;
+      padding: 28px;
+      background: rgba(255, 253, 243, .82);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(46, 60, 42, .08);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: var(--accent, var(--green));
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      font-size: 25px;
+      line-height: 1.24;
+    }
+
+    .card p,
+    .card li {
+      color: var(--soft-ink);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .date {
+      margin-bottom: 18px;
+      color: var(--accent, var(--green));
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border: 1px solid rgba(63, 110, 66, .22);
+      background: rgba(63, 110, 66, .08);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .wide-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(360px, .94fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .feature-copy {
+      padding: 42px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-copy h3 {
+      margin-bottom: 18px;
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1.05;
+    }
+
+    .feature-copy p {
+      color: var(--soft-ink);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .photo {
+      min-height: 480px;
+      overflow: hidden;
+      background: var(--sand);
+      box-shadow: var(--shadow);
+    }
+
+    .photo.tall { min-height: 620px; }
+
+    .logic-line {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .logic-step {
+      min-height: 190px;
+      padding: 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .logic-num {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--accent, var(--green));
+      color: white;
+      font-weight: 900;
+    }
+
+    .logic-step h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .logic-step p {
+      margin-bottom: 0;
+      color: var(--soft-ink);
+      line-height: 1.7;
+    }
+
+    .event-block {
+      display: grid;
+      grid-template-columns: minmax(330px, .88fr) minmax(0, 1.12fr);
+      gap: 34px;
+      padding: 30px;
+      background: rgba(255, 253, 243, .72);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .event-block + .event-block { margin-top: 34px; }
+
+    .event-media {
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .event-content {
+      display: grid;
+      align-content: center;
+      padding: 10px 8px;
+    }
+
+    .event-title {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4.5vw, 58px);
+      line-height: 1.05;
+    }
+
+    .event-summary {
+      margin-bottom: 26px;
+      color: var(--soft-ink);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module {
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(246, 238, 219, .58);
+    }
+
+    .module strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent, var(--green));
+      font-size: 16px;
+    }
+
+    .module span {
+      color: var(--soft-ink);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .timeline {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 150px 180px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .time-row strong {
+      color: var(--accent, var(--green));
+      font-size: 17px;
+    }
+
+    .time-row b {
+      font-size: 17px;
+    }
+
+    .time-row span {
+      color: var(--soft-ink);
+      line-height: 1.7;
+    }
+
+    .village-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .village {
+      min-height: 300px;
+      padding: 24px;
+      color: white;
+      background:
+        linear-gradient(180deg, rgba(24, 37, 30, .08), rgba(24, 37, 30, .58)),
+        var(--bg, var(--green));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .village h3 {
+      margin-bottom: 12px;
+      color: white;
+      font-size: 25px;
+    }
+
+    .village p {
+      margin-bottom: 16px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.75;
+    }
+
+    .village small {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      color: rgba(255,255,255,.76);
+      line-height: 1.6;
+    }
+
+    .image-mosaic {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      min-height: 610px;
+    }
+
+    .mosaic-main,
+    .mosaic-stack > div {
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .mosaic-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .execution {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .checklist {
+      padding: 34px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .checklist h3 {
+      margin-bottom: 22px;
+      font-size: 28px;
+    }
+
+    .checklist ul {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 28px;
+      color: var(--soft-ink);
+      line-height: 1.75;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 10px;
+      height: 10px;
+      background: var(--orange);
+    }
+
+    .closing {
+      padding: 100px 0 120px;
+      background:
+        linear-gradient(90deg, rgba(24, 37, 30, .78), rgba(24, 37, 30, .28)),
+        url("assets/project-castle-shangpai.jpg") center / cover;
+      color: white;
+    }
+
+    .closing h2 {
+      max-width: 760px;
+      margin-bottom: 24px;
+      color: white;
+      font-size: clamp(40px, 6vw, 78px);
+      line-height: 1.05;
+    }
+
+    .closing p {
+      max-width: 740px;
+      color: rgba(255,255,255,.86);
+      font-size: 21px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 980px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { overflow-x: auto; width: 100%; padding-bottom: 4px; }
+      .hero { min-height: auto; }
+      .hero::after { background: linear-gradient(180deg, rgba(246, 238, 219, .96), rgba(246, 238, 219, .74)); }
+      .hero-inner,
+      .section-head,
+      .wide-feature,
+      .event-block,
+      .execution {
+        grid-template-columns: 1fr;
+      }
+      .grid-3,
+      .grid-2,
+      .logic-line,
+      .village-map {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel { justify-self: start; }
+      .photo, .photo.tall, .event-media { min-height: 340px; }
+      .module-list { grid-template-columns: 1fr; }
+      .time-row { grid-template-columns: 1fr; gap: 6px; }
+      .image-mosaic { grid-template-columns: 1fr; min-height: auto; }
+      .mosaic-main, .mosaic-stack > div { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark"></span>
+        <span>凤驰山湖 · 夏日活动集</span>
+      </a>
+      <div class="nav-links" aria-label="页面导航">
+        <a href="#logic">活动逻辑</a>
+        <a href="#main-event">首场主案</a>
+        <a href="#continuity">场间运营</a>
+        <a href="#series">三场排布</a>
+        <a href="#villages">五村特色</a>
+        <a href="#execution">执行落地</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"><img src="assets/project-hero.jpg" alt="永湖稻田小火车与夏日田园风光"></div>
+      <div class="shell hero-inner">
+        <div>
+          <p class="eyebrow">2026 三季度暑假活动集方案</p>
+          <h1>凤驰山湖<br>夏日活动集</h1>
+          <p class="hero-lead">以“自由之境”为体验主张，把古堡、稻浪、湖风、市集与亲子陪伴串成一个可持续运营的乡村文旅 IP。</p>
+          <div class="hero-meta">
+            <span>主场：上排古堡 × 凤鸣台驿站 × 大坑水库环湖绿道</span>
+            <span>时间：2026年7月18日—8月23日，三期周末六个运营日</span>
+            <span>形式：不设统一门票，按体验项目分项计费</span>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h2>总主题统领三场主场活动</h2>
+          <p>整体以“凤驰山湖·夏日活动集”为主体，三场活动分别设置副主题。第一场用“稻香有礼”启动亲子客流和新米召回，第二场用山湖运动扩散传播，第三场回到古堡完成市集、露营与夜间消费收官。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="logic">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SERIES LOGIC</p>
+            <h2>一条暑期活动线，三场主场分别承担不同运营任务</h2>
+          </div>
+          <p class="section-intro">以“凤驰山湖·夏日活动集”为总主题，以“凤鸣台驿站到达、田园水塘参与、大坑绿道释放、上排古堡停留”为基础动线，把五村资源转译成可游玩、可消费、可传播的暑期产品线。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" style="--accent: var(--green)">
+            <p class="date">7月18日—19日</p>
+            <h3>稻香有礼</h3>
+            <p>亲子家庭启动场。用收稻谷体验、亲手定制第一口新米、现场赠米和大米券召回，把暑假第一波客流带到永湖。</p>
+            <div class="tag-row"><span class="tag">亲子田园</span><span class="tag">亲手定制</span><span class="tag">米券召回</span></div>
+          </article>
+          <article class="card" style="--accent: var(--lake)">
+            <p class="date">8月1日—2日</p>
+            <h3>山湖竞速</h3>
+            <p>湖畔轻挑战传播场。用环湖徒步、骑行租赁和完赛仪式，带动路线传播与驿站补给消费。</p>
+            <div class="tag-row"><span class="tag">环湖绿道</span><span class="tag">轻运动</span><span class="tag">路线传播</span></div>
+          </article>
+          <article class="card" style="--accent: var(--orange)">
+            <p class="date">8月22日—23日</p>
+            <h3>古堡露营</h3>
+            <p>暑期收官聚场。用古堡露营、市集、写生手作和星空电影，形成适合拍照、停留和夜间消费的活动高潮。</p>
+            <div class="tag-row"><span class="tag">古堡市集</span><span class="tag">草坪露营</span><span class="tag">夏夜电影</span></div>
+          </article>
+        </div>
+
+        <div class="logic-line">
+          <div class="logic-step" style="--accent: var(--green)">
+            <span class="logic-num">起</span>
+            <h3>凤咀启程</h3>
+            <p>上排古堡、开元堂、皆歌与麒麟舞建立永湖的文化第一印象。</p>
+          </div>
+          <div class="logic-step" style="--accent: var(--orange)">
+            <span class="logic-num">承</span>
+            <h3>田园入戏</h3>
+            <p>稻田、小火车、抓泥鳅、采摘和农事体验让家庭真正参与。</p>
+          </div>
+          <div class="logic-step" style="--accent: var(--lake)">
+            <span class="logic-num">转</span>
+            <h3>山湖舒展</h3>
+            <p>大坑水库、环湖绿道和骑行徒步打开户外运动表达。</p>
+          </div>
+          <div class="logic-step" style="--accent: var(--dark)">
+            <span class="logic-num">合</span>
+            <h3>古堡留客</h3>
+            <p>露营、市集、电影、手作和夜游承接消费与传播。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="main-event">
+      <div class="shell wide-feature">
+        <div class="feature-copy">
+          <p class="section-kicker">SUB EVENT 01 · 7.18-19</p>
+          <h3>第一场副主题：稻香有礼，以收稻谷和亲手定制第一口新米形成首场记忆点</h3>
+          <p>「稻香有礼」作为“凤驰山湖·夏日活动集”的启动场，重点突出真实农耕体验、亲子参与和后续复访。游客当天参与收稻谷体验，现场登记“亲手定制第一口新米”封装信息，并领取大米券作为后续领取凭证；同时每组参与家庭现场获赠1斤本地特产大米，形成“当天有收获、后续有召回”的完整活动闭环。</p>
+          <div class="tag-row"><span class="tag">主打体验：收稻谷体验</span><span class="tag">核心权益：亲手定制新米</span><span class="tag">召回机制：大米券领取</span></div>
+        </div>
+        <div class="photo tall"><img src="assets/project-main-rice.jpg" alt="凤之翼小火车穿行稻田的亲子田园场景"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FIRST EVENT STRUCTURE</p>
+            <h2>用四层内容组织现场，游客知道先玩什么，也知道去哪休息</h2>
+          </div>
+          <p class="section-intro">第一场的执行重点在于“动线清楚、安全可控、体验有记忆点”。现场不追求内容堆满，而是把主推模块、基础模块和承接服务做清楚。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card" style="--accent: var(--green)">
+            <h3>主打模块：收稻谷体验</h3>
+            <p>稻田小火车、田间抓泥鳅、夏日采摘和收稻谷体验共同组成田园亲子内容。收稻谷需提前确认地块与时机，使用儿童安全款工具，设置农夫示范、洗手点和亲子合影点。</p>
+          </article>
+          <article class="card" style="--accent: var(--orange)">
+            <h3>基础模块：古堡露营与夜间内容</h3>
+            <p>古堡露营体验、凤鸣市集、星空电影作为三期标配。第一场下午导入古堡，夜间电影作为留客与返程前的情绪收束。</p>
+          </article>
+          <article class="card" style="--accent: var(--lake)">
+            <h3>辅助模块：写生与田野手作</h3>
+            <p>作为等待、休息和分流的轻体验，不承担强销售压力。作品可带走，也可在驿站小黑板或展架展示，形成低成本传播素材。</p>
+          </article>
+          <article class="card" style="--accent: var(--dark)">
+            <h3>驿站承接：停车、补给与咨询</h3>
+            <p>凤鸣台驿站设置活动牌，明确田园区、古堡区、停车点、收费项目和转场时间，承担饮品、简餐、咨询和秩序引导。</p>
+          </article>
+          <article class="card" style="--accent: var(--orange)">
+            <h3>新增机制：亲手定制新米登记点</h3>
+            <p>在凤鸣台驿站设置“亲手定制第一口新米登记台”，每组完成收稻谷体验的家庭可登记专属新米封装信息，包括领取人、手机号、封装数量和包装姓名或祝福语。</p>
+          </article>
+          <article class="card" style="--accent: var(--lake)">
+            <h3>转化机制：大米券召回</h3>
+            <p>登记完成后发放对应编号大米券。待新米加工封装完成后，游客凭券回到凤鸣台驿站或后续活动现场领取专属新米，把首场参与转化为第二场或第三场复访。</p>
+          </article>
+        </div>
+
+        <div class="timeline">
+          <div class="time-row"><strong>09:30</strong><b>抵达驿站</b><span>停车、签到、领取活动信息，明确小火车、田园体验、收稻谷和古堡转场路线。</span></div>
+          <div class="time-row"><strong>10:00-11:00</strong><b>抓泥鳅 / 小火车</b><span>亲子协作，体验农趣；小火车滚动发车，避免排队拥堵。</span></div>
+          <div class="time-row"><strong>11:00-12:30</strong><b>环湖徒步 / 骑行</b><span>驿站出发，连接大坑水库环湖绿道，作为轻量户外体验。</span></div>
+          <div class="time-row"><strong>12:00-14:00</strong><b>采摘 / 午餐</b><span>引导至周边采摘园与附近餐饮，完成午间分流。</span></div>
+          <div class="time-row"><strong>14:00</strong><b>收稻谷体验营</b><span>第一期独有亮点，领取工具，农夫示范，完成收稻谷体验、新米登记和大米券发放。</span></div>
+          <div class="time-row"><strong>14:15-18:00</strong><b>古堡露营 / 手作</b><span>转入上排古堡草坪，天幕休憩、写生、田野手作和市集预热。</span></div>
+          <div class="time-row"><strong>17:00-20:30</strong><b>市集 / 星空电影</b><span>市集小吃和晚间电影完成亲子夏夜体验，电影结束后有序返程。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="continuity">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CONTINUOUS VISIT</p>
+            <h2>三场之间不能空档，要用新米领取把“来过一次”变成“还想再来”</h2>
+          </div>
+          <p class="section-intro">隔壁荷风嘉年华用摄影大赛解决持续传播问题。永湖不照搬比赛逻辑，而是把第一场“亲手定制第一口新米”做成复访权益：7月18日登记和发券，8月1日—2日优先领取，8月22日—23日兜底领取。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" style="--accent: var(--orange)">
+            <h3>亲手定制第一口新米领取券</h3>
+            <p>每组完成收稻谷体验的家庭现场领取大米券。券面写明编号、领取人、登记数量和预计领取窗口，让游客明确知道后续还要回到永湖。</p>
+            <div class="tag-row"><span class="tag">权益凭证</span><span class="tag">复访召回</span><span class="tag">驿站核销</span></div>
+          </article>
+          <article class="card" style="--accent: var(--green)">
+            <h3>新米加工进度传播</h3>
+            <p>围绕晾晒、脱壳、筛选、封装等环节持续发布短视频和社群消息，让参与家庭持续关注自己的新米，也让未到场游客看到永湖真实农事过程。</p>
+            <div class="tag-row"><span class="tag">过程传播</span><span class="tag">社群触达</span><span class="tag">复访提醒</span></div>
+          </article>
+          <article class="card" style="--accent: var(--lake)">
+            <h3>孩子的夏日作品墙</h3>
+            <p>鼓励孩子用绘本任务卡记录稻田、荷花、水库、古堡和市集。优秀作品在第三场“古堡露营”集中展示，把中间到访行为转化为收官场回流。</p>
+            <div class="tag-row"><span class="tag">UGC内容</span><span class="tag">家庭复访</span><span class="tag">收官回流</span></div>
+          </article>
+        </div>
+
+        <div class="timeline">
+          <div class="time-row"><strong>7.18-7.19</strong><b>新米登记</b><span>首场完成收稻谷体验、亲手定制新米登记、1斤本地特产大米赠送和大米券发放。</span></div>
+          <div class="time-row"><strong>7.20-7.31</strong><b>新米预热</b><span>通过短视频和社群发布晾晒、脱壳、筛选、封装进度，让游客持续关注自己的亲手定制第一口新米。</span></div>
+          <div class="time-row"><strong>8.1-8.2</strong><b>首批领米</b><span>第二场“山湖竞速”期间设置新米领取点，凭券领取专属新米，同步引导参与环湖挑战和驿站消费。</span></div>
+          <div class="time-row"><strong>8.3-8.21</strong><b>古堡创作周</b><span>持续收集儿童绘本笔记、写生作品和亲子照片，驿站每周更新作品墙，形成到访理由和社交传播素材。</span></div>
+          <div class="time-row"><strong>8.22-8.23</strong><b>收官回流</b><span>第三场集中展示孩子作品，并设置兜底领米窗口，带动家庭回到古堡参加露营、市集和星空电影。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="series">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">THREE WEEKENDS</p>
+            <h2>后两场延续第一场的大框架，只替换主推内容和传播角度</h2>
+          </div>
+          <p class="section-intro">三场活动均保留古堡露营、凤鸣市集、星空电影、凤鸣台驿站服务等基础内容。变化的是当期主推资源、物料加码点和人员配置重心。</p>
+        </div>
+
+        <article class="event-block" style="--accent: var(--lake)">
+          <div class="event-media"><img src="assets/project-dakeng-greenway.jpg" alt="大坑水库大坝跑道与环湖绿道场景"></div>
+          <div class="event-content">
+            <p class="date">第二场｜8月1日—2日</p>
+            <h3 class="event-title">山湖竞速</h3>
+            <p class="event-summary">以运动参与和路线传播为核心，不做高强度竞技，主打可完成、可参与、可传播的轻挑战，带动骑行租赁、驿站补给和运动后的古堡停留。</p>
+            <div class="module-list">
+              <div class="module"><strong>活动内容</strong><span>环湖徒步/骑行挑战、家庭组/儿童组/公开组、骑行租赁、驿站补给、古堡露营、电影。</span></div>
+              <div class="module"><strong>时间流程</strong><span>9:00 开放迎客；9:00-17:00 挑战与骑行租赁；17:00-20:30 市集与星空电影。</span></div>
+              <div class="module"><strong>物料重点</strong><span>起终点牌、路线箭头、公里提示、号码布、完赛证书、补给点、急救包。</span></div>
+              <div class="module"><strong>人员重点</strong><span>赛事统筹、起终点管理、路线巡查、骑行租赁、医疗安全、古堡草坪运营。</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-block" style="--accent: var(--orange)">
+          <div class="event-media"><img src="assets/project-castle-shangpai.jpg" alt="上排古堡石墙与古堡入口空间"></div>
+          <div class="event-content">
+            <p class="date">第三场｜8月22日—23日</p>
+            <h3 class="event-title">古堡露营</h3>
+            <p class="event-summary">作为三期收官压轴场，重点从田园和山湖回到古堡主场。古堡承担氛围、停留、消费和传播功能，通过全天露营、市集和艺术内容加密形成聚场。</p>
+            <div class="module-list">
+              <div class="module"><strong>活动内容</strong><span>古堡露营、凤鸣市集、写生与田野手作、作品展示、星空电影、限量人文走读。</span></div>
+              <div class="module"><strong>时间流程</strong><span>9:00-18:00 露营体验；10:00-20:00 市集；全天写生手作；19:00-20:30 星空电影。</span></div>
+              <div class="module"><strong>物料重点</strong><span>20-30套露营装备、10-15个摊位、艺术材料包、电影音响、灯带、导视和用电配置。</span></div>
+              <div class="module"><strong>人员重点</strong><span>主场统筹、露营区管理、市集管理、艺术导师、电影音响技术、安全保洁。</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="villages">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FIVE-VILLAGE CHARACTER</p>
+            <h2>五村特色作为活动内容的资源底座</h2>
+          </div>
+          <p class="section-intro">活动内容表达上避免泛泛说“乡村休闲”，而是把每个村的角色嵌到活动里：凤咀做文化入口，大坑做山湖运动，吊沥做农产品和在地风物，彩一做服务节点，彩二以千亩荷花形成夏日流量入口。</p>
+        </div>
+
+        <div class="village-map">
+          <article class="village" style="--bg:#3f6e42">
+            <h3>凤咀村</h3>
+            <p>门户与文化第一印象。</p>
+            <small>凤鸣驿站、上排古堡、麒麟舞、惠阳皆歌、凤鸣市集，是本次活动集的文化主场。</small>
+          </article>
+          <article class="village" style="--bg:#4f91a8">
+            <h3>大坑村</h3>
+            <p>生态与运动核心。</p>
+            <small>大坑水库、白水寨水库、环湖绿道、骑行和低碳生态，承担第二场“山湖竞速”活动。</small>
+          </article>
+          <article class="village" style="--bg:#d77831">
+            <h3>吊沥村</h3>
+            <p>风物与农产品 IP。</p>
+            <small>吊沥慈姑、葡萄、农产品礼盒、慈姑周边等，可作为市集主打产品，展示在地风物。</small>
+          </article>
+          <article class="village" style="--bg:#78935e">
+            <h3>彩一村</h3>
+            <p>廊道与服务节点。</p>
+            <small>何氏祠堂围屋、济美新居、彩一驿站和农场资源，适合做客家文化与服务补充。</small>
+          </article>
+          <article class="village" style="--bg:#6b7d42">
+            <h3>彩二村</h3>
+            <p>美丽乡村与荷花经济。</p>
+            <small>千亩荷花、水库周边与田园景观，可作为夏日赏荷、摄影打卡和亲子游线的流量入口。</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell image-mosaic">
+        <div class="mosaic-main"><img src="assets/project-lotus.jpg" alt="彩二千亩荷花形成夏日赏荷流量入口"></div>
+        <div class="mosaic-stack">
+          <div><img src="assets/project-dakeng-reservoir.jpg" alt="大坑水库山湖水面与生态景观"></div>
+          <div><img src="assets/project-rice-water.jpg" alt="水田倒影与农耕自然体验场景"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="execution">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">EXECUTION</p>
+            <h2>用一套基础物料箱跑三场活动，分场只做重点增补</h2>
+          </div>
+          <p class="section-intro">这套活动最重要的不是临时堆物料，而是建立可复制的周末运营链路：周五布场、活动日分区运营、夜间清场复盘，持续形成五村共富公司的活动执行能力。</p>
+        </div>
+
+        <div class="execution">
+          <div class="checklist">
+            <h3>共用基础物料</h3>
+            <ul>
+              <li>活动主视觉、停车指引、价格牌、路线牌、摊位牌、收款码。</li>
+              <li>亲手定制新米登记表、大米券、核销表、编号贴、驿站领取登记表和作品展示夹。</li>
+              <li>天幕、野餐垫、折叠椅、营地灯、装备编号牌和草坪边界绳。</li>
+              <li>市集帐篷、桌椅、桌布、垃圾桶、照明和摊位签到表。</li>
+              <li>投影、音响、幕布、延长线、灯带和麦克风。</li>
+              <li>急救包、灭火器、对讲机、饮水点、警戒线和雨天备用物料。</li>
+            </ul>
+          </div>
+          <div class="checklist">
+            <h3>分场增补重点</h3>
+            <ul>
+              <li>第一场增加亲手定制新米登记点、大米券、田园体验导视、水区防滑、儿童安全款割稻工具、赠米包和洗手清洁点。</li>
+              <li>第二场增加路线图、挑战规则牌、号码布、完赛证书、补给点、医疗巡查和车辆押金说明。</li>
+              <li>第三场增加露营套数、市集摊位密度、艺术材料包、儿童作品展架、兜底领米台、夜间照明和用电巡查。</li>
+              <li>三场均需明确“不留宿过夜，当日归还装备”，并在海报、现场牌和租赁说明中前置。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="time-row"><strong>周五</strong><b>布场准备</b><span>物资检查、场地布置、市集招商确认、设备测试、导视上墙。</span></div>
+          <div class="time-row"><strong>08:30</strong><b>人员到岗</b><span>晨会确认预约、分区负责人、天气、安全点和当日主推环节。</span></div>
+          <div class="time-row"><strong>09:00</strong><b>开放迎客</b><span>驿站接待、小火车、骑行租赁、咨询牌和收款流程同步启动。</span></div>
+          <div class="time-row"><strong>09:00-17:00</strong><b>白天体验</b><span>田园体验、湖畔徒骑、古堡露营基础开放，按照分场主题加密主推模块。</span></div>
+          <div class="time-row"><strong>17:00-20:30</strong><b>夜间聚场</b><span>凤鸣市集、晚间小食、星空电影，形成游客停留和二次消费。</span></div>
+          <div class="time-row"><strong>21:00</strong><b>清场复盘</b><span>清场归位，统计收入、客流、物料损耗、风险问题和次日调整事项。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell">
+        <p class="eyebrow">FINAL TAKEAWAY</p>
+        <h2>三场活动共同完成一个暑期运营闭环</h2>
+        <p>「凤驰山湖·夏日活动集」把永湖五村的文化、田园、山湖、风物和夜间消费组织成一条清晰的暑期产品线。它不是只等三场活动当天聚人，而是通过亲手定制第一口新米、大米券领取、加工进度传播和收官回流，把凤鸣台驿站、上排古堡和五村资源做成可持续到访的暑期运营样板。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

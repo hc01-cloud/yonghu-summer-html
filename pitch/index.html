@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五村共营 · 数智赋能</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           =========================================== */
+        :root {
+            --stage-bg: #061b14;
+            --slide-bg: #071f17;
+            --deep: #061911;
+            --deep-2: #0b2b1e;
+            --green: #103722;
+            --green-soft: #19452d;
+            --mint: #9fe7c1;
+            --mint-dim: rgba(159, 231, 193, 0.62);
+            --paper: #eef8ee;
+            --paper-dim: rgba(238, 248, 238, 0.78);
+            --gold: #d4af5f;
+            --gold-bright: #f2d995;
+            --gold-dim: rgba(212, 175, 95, 0.32);
+            --line: rgba(219, 191, 122, 0.28);
+            --card: rgba(239, 248, 232, 0.055);
+            --card-strong: rgba(239, 248, 232, 0.105);
+            --shadow: rgba(0, 0, 0, 0.36);
+            --font-display: 'Noto Serif SC', serif;
+            --font-body: 'Noto Sans SC', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.72s;
+        }
+
+        /* ===========================================
+           RESET AND MANDATORY FIXED STAGE BASE
+           =========================================== */
+        * { box-sizing: border-box; }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920×1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           GLOBAL SLIDE SYSTEM
+           =========================================== */
+        body {
+            color: var(--paper);
+            font-family: var(--font-body);
+        }
+
+        .slide {
+            padding: 94px 110px 78px;
+            background:
+                radial-gradient(circle at 74% 22%, rgba(210, 181, 105, 0.11) 0, transparent 32%),
+                radial-gradient(circle at 24% 78%, rgba(73, 207, 145, 0.16) 0, transparent 34%),
+                linear-gradient(146deg, #061811 0%, #0a281c 48%, #071911 100%);
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(rgba(244, 216, 150, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 216, 150, 0.045) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: radial-gradient(circle at 56% 52%, #000 0, transparent 72%);
+        }
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 148px;
+            height: 8px;
+            background: var(--mint);
+            box-shadow: 148px 0 0 var(--gold);
+            opacity: 0.9;
+        }
+
+        .meta-top {
+            position: absolute;
+            left: 110px;
+            top: 88px;
+            color: rgba(218, 233, 218, 0.56);
+            font-family: var(--font-mono);
+            font-size: 21px;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+        }
+
+        .track-pill {
+            position: absolute;
+            right: 110px;
+            top: 84px;
+            height: 50px;
+            padding: 0 28px;
+            border: 1px solid rgba(212, 175, 95, 0.42);
+            border-radius: 999px;
+            color: var(--gold-bright);
+            font-weight: 900;
+            font-size: 22px;
+            line-height: 48px;
+            letter-spacing: 4px;
+            background: rgba(23, 52, 36, 0.42);
+        }
+
+        .page-title {
+            position: relative;
+            margin: 118px 0 18px;
+            max-width: 1280px;
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-size: 66px;
+            line-height: 1.12;
+            font-weight: 900;
+            letter-spacing: 0;
+        }
+
+        .title-accent {
+            color: var(--gold);
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 14px;
+            margin-bottom: 34px;
+        }
+
+        .subtitle {
+            max-width: 1120px;
+            color: var(--paper-dim);
+            font-size: 29px;
+            line-height: 1.8;
+            font-weight: 700;
+        }
+
+        .bottom-villages {
+            position: absolute;
+            left: 110px;
+            bottom: 84px;
+            color: rgba(238, 248, 238, 0.48);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 7px;
+        }
+
+        .company-mark {
+            position: absolute;
+            right: 110px;
+            bottom: 82px;
+            text-align: right;
+        }
+
+        .company-mark strong {
+            display: block;
+            color: var(--paper);
+            font-size: 25px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .company-mark span {
+            color: rgba(238, 248, 238, 0.46);
+            font-family: var(--font-mono);
+            font-size: 17px;
+            letter-spacing: 7px;
+        }
+
+        .gold-rule {
+            width: 178px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gold) 0%, rgba(212, 175, 95, 0) 100%);
+            margin: 32px 0 28px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .panel,
+        .metric,
+        .tool-card,
+        .node-card {
+            position: relative;
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, var(--card-strong), var(--card));
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .panel {
+            padding: 32px 34px;
+            border-radius: 26px;
+        }
+
+        .panel::before,
+        .metric::before,
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--mint), var(--gold), transparent);
+            opacity: 0.75;
+        }
+
+        .panel h3,
+        .node-card h3 {
+            margin: 0 0 14px;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 31px;
+            line-height: 1.22;
+        }
+
+        .panel p,
+        .panel li,
+        .node-card p {
+            color: rgba(238, 248, 238, 0.75);
+            font-size: 23px;
+            line-height: 1.58;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .panel ul {
+            margin: 0;
+            padding-left: 24px;
+        }
+
+        .panel li + li {
+            margin-top: 10px;
+        }
+
+        .num-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-right: 12px;
+            border: 1px solid rgba(212, 175, 95, 0.46);
+            border-radius: 50%;
+            color: var(--gold-bright);
+            font-family: var(--font-mono);
+            font-size: 20px;
+        }
+
+        .quote-line {
+            color: var(--mint);
+            font-size: 28px;
+            line-height: 1.55;
+            font-weight: 900;
+        }
+
+        .muted {
+            color: rgba(238, 248, 238, 0.58);
+        }
+
+        .small-note {
+            color: rgba(238, 248, 238, 0.52);
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 39px;
+            padding: 0 18px;
+            border: 1px solid rgba(212, 175, 95, 0.34);
+            border-radius: 999px;
+            color: var(--gold-bright);
+            background: rgba(11, 39, 27, 0.6);
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .metric {
+            padding: 26px 28px;
+            border-radius: 22px;
+            min-height: 150px;
+        }
+
+        .metric b {
+            display: block;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 60px;
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .metric span {
+            display: block;
+            color: rgba(238, 248, 238, 0.72);
+            margin-top: 14px;
+            font-size: 20px;
+            line-height: 1.42;
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           ANIMATIONS AND DECORATIVE MOTION
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition:
+                opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.visible .reveal:nth-child(1) { transition-delay: 0.06s; }
+        .slide.visible .reveal:nth-child(2) { transition-delay: 0.14s; }
+        .slide.visible .reveal:nth-child(3) { transition-delay: 0.22s; }
+        .slide.visible .reveal:nth-child(4) { transition-delay: 0.30s; }
+        .slide.visible .reveal:nth-child(5) { transition-delay: 0.38s; }
+        .slide.visible .reveal:nth-child(6) { transition-delay: 0.46s; }
+
+        .path-svg {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .path-svg path {
+            fill: none;
+            stroke: rgba(231, 213, 151, 0.78);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 10 18;
+            filter: drop-shadow(0 0 12px rgba(122, 229, 170, 0.24));
+        }
+
+        .path-svg .mint-path {
+            stroke: rgba(117, 232, 174, 0.78);
+        }
+
+        .dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 22px rgba(212, 175, 95, 0.7);
+        }
+
+        .glow-orbit {
+            position: absolute;
+            right: 170px;
+            bottom: 116px;
+            width: 420px;
+            height: 420px;
+            border: 1px dashed rgba(212, 175, 95, 0.26);
+            border-radius: 50%;
+            opacity: 0.42;
+        }
+
+        /* ===========================================
+           TITLE SLIDE
+           =========================================== */
+        .title-slide .hero-block {
+            position: absolute;
+            left: 110px;
+            top: 288px;
+            width: 1320px;
+        }
+
+        .title-slide .main-title {
+            margin: 0;
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-size: 92px;
+            line-height: 1.18;
+            font-weight: 900;
+            letter-spacing: 0;
+        }
+
+        .title-slide .main-title span {
+            color: var(--gold);
+        }
+
+        .title-slide .sub-title {
+            margin: 36px 0 0;
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-size: 50px;
+            line-height: 1.25;
+            font-weight: 900;
+        }
+
+        .title-slide .lead-copy {
+            margin-top: 58px;
+            width: 1040px;
+            color: rgba(238, 248, 238, 0.82);
+            font-size: 31px;
+            line-height: 1.7;
+            font-weight: 800;
+        }
+
+        .title-slide .lead-copy strong {
+            color: var(--gold-bright);
+        }
+
+        /* ===========================================
+           DIAGRAM AND FLOW ELEMENTS
+           =========================================== */
+        .flow-line {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            align-items: stretch;
+            margin-top: 44px;
+        }
+
+        .flow-step {
+            position: relative;
+            min-height: 132px;
+            padding: 24px 22px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: rgba(238, 248, 238, 0.07);
+        }
+
+        .flow-step + .flow-step::before {
+            content: "";
+            position: absolute;
+            left: -18px;
+            top: 62px;
+            width: 18px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .flow-step b {
+            display: block;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 25px;
+            line-height: 1.25;
+        }
+
+        .flow-step span {
+            display: block;
+            margin-top: 12px;
+            color: rgba(238, 248, 238, 0.65);
+            font-size: 18px;
+            line-height: 1.45;
+            font-weight: 700;
+        }
+
+        .org-map {
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr 1.05fr;
+            gap: 28px;
+            margin-top: 38px;
+        }
+
+        .org-map .panel {
+            min-height: 420px;
+        }
+
+        .big-number {
+            color: rgba(212, 175, 95, 0.22);
+            font-family: var(--font-mono);
+            font-size: 126px;
+            line-height: 0.9;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .two-leg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            margin-top: 44px;
+        }
+
+        .leg-card {
+            min-height: 540px;
+            padding: 42px 44px;
+            border-radius: 30px;
+        }
+
+        .leg-card h3 {
+            font-size: 43px;
+        }
+
+        .leg-card p {
+            font-size: 26px;
+            line-height: 1.65;
+        }
+
+        .leg-visual {
+            position: absolute;
+            right: 28px;
+            bottom: 28px;
+            width: 156px;
+            height: 156px;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 175, 95, 0.45);
+            display: grid;
+            place-items: center;
+            color: rgba(242, 217, 149, 0.82);
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .firewall {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 42px;
+        }
+
+        .firewall .panel {
+            min-height: 320px;
+        }
+
+        .race-lane {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 22px;
+            margin-top: 32px;
+        }
+
+        .race-lane .panel {
+            min-height: 250px;
+        }
+
+        /* ===========================================
+           AI TOOL SYSTEM
+           =========================================== */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-top: 36px;
+        }
+
+        .tool-card {
+            min-height: 310px;
+            padding: 28px 24px;
+            border-radius: 26px;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(242, 217, 149, 0.75);
+            background: rgba(238, 248, 238, 0.12);
+        }
+
+        .tool-card .tool-num {
+            color: rgba(212, 175, 95, 0.48);
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .tool-card h3 {
+            margin: 58px 0 18px;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 33px;
+            line-height: 1.18;
+        }
+
+        .tool-card p {
+            margin: 0;
+            color: rgba(238, 248, 238, 0.66);
+            font-size: 19px;
+            line-height: 1.55;
+            font-weight: 700;
+        }
+
+        .tool-card .jump {
+            position: absolute;
+            left: 24px;
+            bottom: 22px;
+            color: var(--mint);
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 13, 9, 0.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-overlay.show {
+            display: flex;
+        }
+
+        .demo-window {
+            width: min(1180px, 86vw);
+            min-height: 680px;
+            border: 1px solid rgba(212, 175, 95, 0.44);
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 76% 22%, rgba(212, 175, 95, 0.12), transparent 34%),
+                linear-gradient(145deg, #082016, #0d2d20);
+            box-shadow: 0 40px 140px rgba(0, 0, 0, 0.62);
+            padding: 34px;
+            color: var(--paper);
+        }
+
+        .demo-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 95, 0.24);
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+        }
+
+        .demo-head h2 {
+            margin: 0;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 38px;
+        }
+
+        .close-demo {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(212, 175, 95, 0.45);
+            border-radius: 50%;
+            color: var(--gold-bright);
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .demo-body {
+            display: grid;
+            grid-template-columns: 0.86fr 1.14fr;
+            gap: 28px;
+        }
+
+        .demo-query {
+            padding: 28px;
+            border-radius: 22px;
+            background: rgba(238, 248, 238, 0.08);
+            border: 1px solid rgba(212, 175, 95, 0.22);
+        }
+
+        .demo-query b,
+        .demo-result b {
+            display: block;
+            color: var(--mint);
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .demo-query p,
+        .demo-result p,
+        .demo-result li {
+            color: rgba(238, 248, 238, 0.76);
+            font-size: 21px;
+            line-height: 1.55;
+            font-weight: 700;
+        }
+
+        .demo-result {
+            padding: 28px;
+            border-radius: 22px;
+            border: 1px solid rgba(159, 231, 193, 0.25);
+            background: rgba(9, 38, 26, 0.68);
+        }
+
+        /* ===========================================
+           ROADMAP AND FUNDING
+           =========================================== */
+        .timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 56px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 80px;
+            right: 80px;
+            top: 64px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--mint), var(--gold), var(--mint));
+            opacity: 0.42;
+        }
+
+        .year-card {
+            position: relative;
+            min-height: 520px;
+            padding: 38px 34px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: rgba(238, 248, 238, 0.07);
+        }
+
+        .year-card .year {
+            color: var(--gold-bright);
+            font-family: var(--font-mono);
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 66px;
+        }
+
+        .year-card h3 {
+            margin: 0 0 18px;
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-size: 35px;
+        }
+
+        .fund-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 28px;
+            margin-top: 38px;
+        }
+
+        .fund-card {
+            min-height: 520px;
+        }
+
+        .fund-card .amount {
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 56px;
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        /* ===========================================
+           MENU AND CONTROLS
+           =========================================== */
+        .menu-toggle {
+            position: fixed;
+            top: 28px;
+            right: 28px;
+            z-index: 2100;
+            height: 56px;
+            padding: 0 24px;
+            border: 1px solid rgba(159, 231, 193, 0.16);
+            border-radius: 16px;
+            color: var(--gold-bright);
+            background: rgba(6, 27, 20, 0.88);
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.25);
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            cursor: pointer;
+        }
+
+        .menu-panel {
+            position: fixed;
+            top: 96px;
+            right: 28px;
+            z-index: 2099;
+            width: 390px;
+            max-height: calc(100vh - 124px);
+            overflow: auto;
+            display: none;
+            padding: 18px;
+            border: 1px solid rgba(212, 175, 95, 0.34);
+            border-radius: 22px;
+            background: rgba(6, 24, 17, 0.95);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+        }
+
+        .menu-panel.show {
+            display: block;
+        }
+
+        .menu-panel button {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            margin: 0 0 8px;
+            padding: 10px 12px;
+            border: 1px solid rgba(238, 248, 238, 0.08);
+            border-radius: 12px;
+            color: rgba(238, 248, 238, 0.8);
+            background: rgba(238, 248, 238, 0.055);
+            text-align: left;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .menu-panel button:hover,
+        .menu-panel button.active {
+            color: var(--gold-bright);
+            border-color: rgba(212, 175, 95, 0.42);
+            background: rgba(212, 175, 95, 0.11);
+        }
+
+        .progress {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            z-index: 2100;
+            height: 5px;
+            width: 100%;
+            background: rgba(238, 248, 238, 0.08);
+        }
+
+        .progress span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--mint), var(--gold));
+            transition: width 0.35s ease;
+        }
+
+        .slide-counter {
+            position: fixed;
+            left: 28px;
+            bottom: 22px;
+            z-index: 2100;
+            color: rgba(238, 248, 238, 0.54);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 4px;
+        }
+
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 2200;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 2201;
+            width: 48px;
+            height: 48px;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid rgba(212, 175, 95, 0.42);
+            border-radius: 14px;
+            color: var(--gold-bright);
+            background: rgba(6, 27, 20, 0.9);
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.editing [data-editable] {
+            outline: 2px dashed rgba(159, 231, 193, 0.45);
+            outline-offset: 4px;
+            cursor: text;
+        }
+
+        /* ===========================================
+           RESPONSIVE CHROME ONLY
+           =========================================== */
+        @media (max-width: 760px) {
+            .menu-toggle {
+                top: 14px;
+                right: 14px;
+                height: 46px;
+                padding: 0 16px;
+                font-size: 13px;
+            }
+
+            .menu-panel {
+                top: 72px;
+                right: 12px;
+                width: min(360px, calc(100vw - 24px));
+            }
+
+            .slide-counter {
+                display: none;
+            }
+        }
+
+        /* ===========================================
+           VISUAL REFINEMENT: MATCH REFERENCE COVER
+           =========================================== */
+        :root {
+            --stage-bg: #04120e;
+            --slide-bg: #051811;
+            --deep: #04120e;
+            --deep-2: #09231a;
+            --green: #0b2a1d;
+            --green-soft: #1e3928;
+            --mint: #86e6bc;
+            --mint-dim: rgba(134, 230, 188, 0.62);
+            --paper: #edf7ed;
+            --paper-dim: rgba(229, 241, 229, 0.78);
+            --ink-dim: rgba(188, 207, 194, 0.62);
+            --gold: #c7a35e;
+            --gold-bright: #e2c981;
+            --gold-dim: rgba(199, 163, 94, 0.28);
+            --line: rgba(199, 163, 94, 0.26);
+            --card: rgba(231, 246, 230, 0.045);
+            --card-strong: rgba(231, 246, 230, 0.085);
+            --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+            --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-mono: 'JetBrains Mono', 'DIN Alternate', monospace;
+        }
+
+        .slide {
+            padding: 92px 110px 76px;
+            background:
+                radial-gradient(ellipse at 82% 15%, rgba(90, 109, 56, 0.36) 0%, rgba(90, 109, 56, 0.18) 18%, transparent 43%),
+                radial-gradient(ellipse at 31% 70%, rgba(11, 73, 49, 0.52) 0%, rgba(11, 73, 49, 0.16) 34%, transparent 66%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 18%),
+                linear-gradient(145deg, #051b13 0%, #0a271b 43%, #03110d 100%);
+        }
+
+        .slide::before {
+            opacity: 0;
+        }
+
+        .slide::after {
+            width: 146px;
+            height: 6px;
+            background: #86e6bc;
+            box-shadow: 146px 0 0 rgba(199, 163, 94, 0.92);
+            opacity: 0.95;
+        }
+
+        .meta-top {
+            top: 92px;
+            color: rgba(188, 207, 194, 0.66);
+            font-size: 21px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 7.5px;
+        }
+
+        .track-pill {
+            top: 86px;
+            right: 108px;
+            height: 47px;
+            padding: 0 25px;
+            border-color: rgba(199, 163, 94, 0.36);
+            border-radius: 999px;
+            color: #e5cb84;
+            background: rgba(13, 36, 26, 0.48);
+            font-size: 21px;
+            line-height: 45px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            box-shadow: inset 0 0 18px rgba(199, 163, 94, 0.035);
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: 28px;
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: 17px;
+            margin-bottom: 44px;
+        }
+
+        .page-title {
+            margin: 128px 0 20px;
+            max-width: 1340px;
+            color: var(--paper);
+            font-size: 70px;
+            line-height: 1.08;
+            font-weight: 900;
+            text-shadow: 0 2px 0 rgba(237, 247, 237, 0.03);
+        }
+
+        .title-accent,
+        .title-slide .main-title span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            color: var(--paper-dim);
+            font-size: 30px;
+            line-height: 1.72;
+            font-weight: 700;
+        }
+
+        .gold-rule {
+            width: 182px;
+            height: 5px;
+            margin: 31px 0 33px;
+            background: linear-gradient(90deg, #d0aa61 0%, rgba(208, 170, 97, 0.56) 58%, rgba(208, 170, 97, 0) 100%);
+            box-shadow: 0 0 24px rgba(199, 163, 94, 0.16);
+        }
+
+        .bottom-villages {
+            left: 110px;
+            bottom: 82px;
+            color: rgba(188, 207, 194, 0.58);
+            font-size: 22px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: 8px;
+        }
+
+        .company-mark {
+            right: 110px;
+            bottom: 78px;
+        }
+
+        .company-mark strong {
+            color: #edf7ed;
+            font-size: 25px;
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .company-mark span {
+            color: rgba(188, 207, 194, 0.62);
+            font-size: 16px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 7px;
+        }
+
+        .panel,
+        .metric,
+        .tool-card,
+        .node-card,
+        .flow-step,
+        .year-card,
+        .demo-query,
+        .demo-result {
+            border-color: rgba(199, 163, 94, 0.22);
+            background:
+                linear-gradient(180deg, rgba(234, 247, 231, 0.075), rgba(234, 247, 231, 0.035)),
+                rgba(4, 19, 14, 0.26);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+        }
+
+        .panel,
+        .metric,
+        .tool-card,
+        .year-card {
+            border-radius: 18px;
+        }
+
+        .panel {
+            padding: 31px 33px;
+        }
+
+        .panel::before,
+        .metric::before,
+        .tool-card::before {
+            height: 2px;
+            background: linear-gradient(90deg, rgba(134, 230, 188, 0.78), rgba(199, 163, 94, 0.76), transparent);
+            opacity: 0.56;
+        }
+
+        .panel h3,
+        .node-card h3,
+        .year-card h3 {
+            color: var(--gold-bright);
+            font-size: 31px;
+            line-height: 1.22;
+            font-weight: 900;
+        }
+
+        .panel p,
+        .panel li,
+        .node-card p,
+        .flow-step span,
+        .year-card p {
+            color: rgba(229, 241, 229, 0.76);
+            font-size: 23px;
+            line-height: 1.56;
+            font-weight: 600;
+        }
+
+        .quote-line {
+            color: rgba(218, 236, 220, 0.9);
+            font-size: 29px;
+            line-height: 1.55;
+            font-weight: 800;
+        }
+
+        .quote-line strong,
+        .title-slide .lead-copy strong {
+            color: #e5cb84;
+            font-weight: 900;
+        }
+
+        .chip {
+            min-height: 37px;
+            border-color: rgba(199, 163, 94, 0.32);
+            color: #e5cb84;
+            background: rgba(7, 25, 18, 0.56);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .metric {
+            min-height: 148px;
+            padding: 25px 27px;
+        }
+
+        .metric b {
+            color: #e2c981;
+            font-size: 59px;
+            font-weight: 900;
+        }
+
+        .metric span {
+            color: rgba(229, 241, 229, 0.72);
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .path-svg {
+            opacity: 0.86;
+        }
+
+        .path-svg path {
+            stroke: rgba(226, 203, 129, 0.82);
+            stroke-width: 3;
+            stroke-dasharray: 8 18;
+            filter: drop-shadow(0 0 9px rgba(199, 163, 94, 0.16));
+        }
+
+        .path-svg .mint-path {
+            stroke: rgba(134, 230, 188, 0.88);
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: #d5ad61;
+            box-shadow: 0 0 22px rgba(213, 173, 97, 0.58);
+        }
+
+        .title-slide .hero-block {
+            left: 110px;
+            top: 290px;
+            width: 1390px;
+        }
+
+        .title-slide .main-title {
+            font-size: 108px;
+            line-height: 1.08;
+            font-weight: 900;
+            letter-spacing: 0;
+            color: #edf7ed;
+        }
+
+        .title-slide .sub-title {
+            margin-top: 43px;
+            color: #edf7ed;
+            font-size: 54px;
+            line-height: 1.18;
+            font-weight: 900;
+        }
+
+        .title-slide .lead-copy {
+            margin-top: 46px;
+            width: 1140px;
+            color: rgba(218, 236, 220, 0.9);
+            font-size: 30px;
+            line-height: 1.72;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .title-slide .path-svg path {
+            stroke-width: 3.2;
+        }
+
+        .flow-step {
+            border-radius: 15px;
+            background: rgba(234, 247, 231, 0.055);
+        }
+
+        .flow-step b {
+            color: var(--gold-bright);
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .big-number {
+            color: rgba(199, 163, 94, 0.2);
+            font-size: 124px;
+            font-weight: 700;
+        }
+
+        .leg-card {
+            border-radius: 22px;
+        }
+
+        .leg-card h3 {
+            font-size: 42px;
+        }
+
+        .leg-card p {
+            font-size: 25px;
+            line-height: 1.64;
+            font-weight: 600;
+        }
+
+        .tool-card {
+            border-radius: 18px;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(226, 203, 129, 0.62);
+            background: rgba(234, 247, 231, 0.09);
+        }
+
+        .tool-card h3 {
+            color: var(--gold-bright);
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .tool-card p {
+            color: rgba(229, 241, 229, 0.68);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tool-card .jump {
+            color: var(--mint);
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .timeline::before {
+            background: linear-gradient(90deg, rgba(134, 230, 188, 0.62), rgba(199, 163, 94, 0.72), rgba(134, 230, 188, 0.48));
+            opacity: 0.38;
+        }
+
+        .year-card .year,
+        .fund-card .amount {
+            color: #e2c981;
+            font-weight: 900;
+        }
+
+        .menu-toggle {
+            top: 26px;
+            right: 28px;
+            height: 54px;
+            padding: 0 24px;
+            border-color: rgba(134, 230, 188, 0.12);
+            border-radius: 14px;
+            color: #e2c981;
+            background: rgba(4, 23, 17, 0.92);
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+        }
+
+        .menu-panel {
+            border-color: rgba(199, 163, 94, 0.32);
+            background: rgba(4, 18, 14, 0.96);
+            border-radius: 18px;
+        }
+
+        .progress {
+            height: 4px;
+            background: rgba(229, 241, 229, 0.06);
+        }
+
+        .progress span {
+            background: linear-gradient(90deg, #86e6bc 0%, #c7a35e 100%);
+        }
+
+        /* ===========================================
+           TYPE WEIGHT TUNING
+           =========================================== */
+        .title-slide .main-title {
+            font-weight: 700;
+        }
+
+        .title-slide .sub-title,
+        .page-title {
+            font-weight: 700;
+        }
+
+        .kicker,
+        .track-pill,
+        .menu-toggle {
+            font-weight: 700;
+        }
+
+        .meta-top,
+        .bottom-villages,
+        .company-mark span,
+        .slide-counter {
+            font-weight: 500;
+        }
+
+        .company-mark strong {
+            font-weight: 700;
+        }
+
+        .title-slide .lead-copy,
+        .subtitle,
+        .panel p,
+        .panel li,
+        .node-card p,
+        .flow-step span,
+        .year-card p,
+        .tool-card p,
+        .metric span,
+        .demo-query p,
+        .demo-result p,
+        .demo-result li,
+        .small-note,
+        .muted {
+            font-weight: 400;
+        }
+
+        .panel h3,
+        .node-card h3,
+        .year-card h3,
+        .flow-step b,
+        .tool-card h3,
+        .metric b,
+        .fund-card .amount,
+        .year-card .year,
+        .num-tag,
+        .chip,
+        .tool-card .jump {
+            font-weight: 700;
+        }
+
+        .quote-line {
+            font-weight: 600;
+        }
+
+        .quote-line strong,
+        .title-slide .lead-copy strong {
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           SUBTLE MOTION POLISH
+           =========================================== */
+        @keyframes pathDrift {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -84; }
+        }
+
+        @keyframes dotBreath {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 18px rgba(213, 173, 97, 0.48);
+            }
+            50% {
+                transform: scale(1.22);
+                box-shadow: 0 0 30px rgba(213, 173, 97, 0.72);
+            }
+        }
+
+        @keyframes ambientGlow {
+            0% { opacity: 0.22; transform: translate3d(-16px, 10px, 0) scale(1); }
+            100% { opacity: 0.34; transform: translate3d(18px, -14px, 0) scale(1.04); }
+        }
+
+        .slide::before {
+            opacity: 0.24;
+            background:
+                radial-gradient(ellipse at 78% 18%, rgba(199, 163, 94, 0.13), transparent 35%),
+                radial-gradient(ellipse at 27% 76%, rgba(134, 230, 188, 0.12), transparent 38%);
+            background-size: auto;
+            mask-image: none;
+            pointer-events: none;
+        }
+
+        .slide.visible::before {
+            animation: ambientGlow 9s ease-in-out infinite alternate;
+        }
+
+        .slide.visible .path-svg path {
+            animation: pathDrift 6.8s linear infinite;
+        }
+
+        .slide.visible .dot {
+            animation: dotBreath 2.9s ease-in-out infinite;
+        }
+
+        .panel,
+        .metric,
+        .tool-card,
+        .flow-step,
+        .year-card {
+            transition:
+                transform 0.32s var(--ease-out-expo),
+                border-color 0.32s ease,
+                background 0.32s ease,
+                box-shadow 0.32s ease;
+        }
+
+        .panel:hover,
+        .metric:hover,
+        .flow-step:hover,
+        .year-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(226, 203, 129, 0.46);
+            background:
+                linear-gradient(180deg, rgba(234, 247, 231, 0.092), rgba(234, 247, 231, 0.044)),
+                rgba(4, 19, 14, 0.3);
+            box-shadow: 0 30px 88px rgba(0, 0, 0, 0.22);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide.visible::before,
+            .slide.visible .path-svg path,
+            .slide.visible .dot {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle">≡ 目录</button>
+    <div class="menu-panel" id="menuPanel"></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="slide-counter" id="slideCounter"></div>
+    <div class="edit-hotzone" id="editHotzone"></div>
+    <button class="edit-toggle" id="editToggle" title="Edit mode (E)">E</button>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+            <section class="slide title-slide active" data-title="封面">
+                <div class="meta-top reveal">2026「创青春」广东百千万工程 · 兴乡青年创业大赛 · 惠州市赛</div>
+                <div class="track-pill reveal">赛道一 · 乡村运营（集体运营类）</div>
+                <svg class="path-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+                    <path class="mint-path" d="M145 830 C 380 780, 520 645, 815 690 S 1260 716, 1488 645" />
+                    <path d="M900 690 C 1120 720, 1298 650, 1500 620 S 1710 620, 1776 630" />
+                </svg>
+                <span class="dot" style="left: 140px; top: 824px;"></span>
+                <span class="dot" style="left: 1740px; top: 622px;"></span>
+                <div class="hero-block">
+                    <div class="kicker reveal" data-editable>惠州永湖 · 五村联动 · 强村公司整村运营</div>
+                    <h1 class="main-title reveal" data-editable>五村共营 · <span>数智赋能</span></h1>
+                    <h2 class="sub-title reveal" data-editable>AI 驱动型强村公司整村运营实践</h2>
+                    <div class="gold-rule reveal"></div>
+                    <p class="lead-copy reveal" data-editable>
+                        依托<strong>强村公司</strong>组织优势，统筹五村在地资源、全面激活村集体利益；<br>
+                        以 <strong>AI 中台</strong>构筑底座，支撑极简团队跑通低成本、高效能的标准化运营。
+                    </p>
+                </div>
+                <div class="bottom-villages reveal">凤咀村 · 大坑村 · 彩一村 · 彩二村 · 吊沥村</div>
+                <div class="company-mark reveal">
+                    <strong data-editable>惠州市五村联动文旅产业发展有限公司</strong>
+                    <span>HUIZHOU YONGHU · FIVE-VILLAGE LINKAGE CO., LTD.</span>
+                </div>
+            </section>
+
+            <section class="slide" data-title="现状痛点">
+                <div class="meta-top reveal">01 / COMMON CHALLENGES</div>
+                <div class="track-pill reveal">乡村项目的共性挑战</div>
+                <h2 class="page-title reveal" data-editable>乡村不缺资源，缺的是<span class="title-accent">持续运营能力</span></h2>
+                <div class="grid-4 reveal" style="margin-top: 54px;">
+                    <article class="panel">
+                        <h3><span class="num-tag">01</span>资源分散</h3>
+                        <p data-editable>凤咀、大坑、彩一、彩二、吊沥五村各有优势，但品牌、客流和招商难以共享。</p>
+                    </article>
+                    <article class="panel">
+                        <h3><span class="num-tag">02</span>活动一次性</h3>
+                        <p data-editable>依赖节庆引流，缺少召回、交易和长效数据沉淀，活动结束后运营价值容易归零。</p>
+                    </article>
+                    <article class="panel">
+                        <h3><span class="num-tag">03</span>资产不会说话</h3>
+                        <p data-editable>闲置老房、厂房等公共空间缺少标准化招商包装，难以进入市场筛选视野。</p>
+                    </article>
+                    <article class="panel">
+                        <h3><span class="num-tag">04</span>团队成本高</h3>
+                        <p data-editable>策划、设计、内容、财务、招商等环节需要多人长期协作，基层团队负担重。</p>
+                    </article>
+                </div>
+                <div class="panel reveal" style="margin-top: 38px;">
+                    <p class="quote-line" data-editable>问题不是没有资源，而是缺少一个长期主体，把资源变成产品，把产品变成交易，把交易变成集体与村民的持续收益。</p>
+                </div>
+            </section>
+
+            <section class="slide" data-title="解决方案">
+                <div class="meta-top reveal">02 / SOLUTION LOGIC</div>
+                <div class="track-pill reveal">破局思路</div>
+                <h2 class="page-title reveal" data-editable>建立统一长期主体，把五村资源整合为<span class="title-accent">一盘棋</span></h2>
+                <div class="grid-3 reveal" style="margin-top: 46px;">
+                    <article class="panel">
+                        <h3>核心策略</h3>
+                        <p data-editable>建立统一的长期主体，把五个村的资源、运营、招商、财务和复盘放到同一套机制里。</p>
+                    </article>
+                    <article class="panel">
+                        <h3>模式升级</h3>
+                        <p data-editable>引入专业运营公司，以强村公司模式联动五村，打破行政边界，降低跨村协同成本。</p>
+                    </article>
+                    <article class="panel">
+                        <h3>闭环目标</h3>
+                        <p data-editable>统一承接资源，通过市场化方式把资源变成产品、交易与村集体长期收益。</p>
+                    </article>
+                </div>
+                <div class="flow-line reveal">
+                    <div class="flow-step"><b>资源入库</b><span>五村资源统一盘点</span></div>
+                    <div class="flow-step"><b>产品设计</b><span>空间、农品、活动转译</span></div>
+                    <div class="flow-step"><b>内容引流</b><span>节庆、短视频、社群</span></div>
+                    <div class="flow-step"><b>招商交易</b><span>商户、自营、合作</span></div>
+                    <div class="flow-step"><b>数据沉淀</b><span>台账、线索、复盘</span></div>
+                    <div class="flow-step"><b>收益再投</b><span>集体、村民、产业</span></div>
+                </div>
+            </section>
+
+            <section class="slide" data-title="强村公司模式">
+                <div class="meta-top reveal">03 / 1 + 2 + 2 OPERATING MODEL</div>
+                <div class="track-pill reveal">全域运营管理模式</div>
+                <h2 class="page-title reveal" data-editable>强村公司模式详解：<span class="title-accent">1 + 2 + 2</span> 全域运营管理</h2>
+                <div class="org-map reveal">
+                    <article class="panel">
+                        <div class="big-number">1</div>
+                        <h3>总统筹</h3>
+                        <p data-editable><strong>永湖镇政府</strong><br>政策引领、基建配套、跨部门协调，为整村运营提供公共治理支撑。</p>
+                    </article>
+                    <article class="panel">
+                        <div class="big-number">2</div>
+                        <h3>联合管理</h3>
+                        <p data-editable><strong>数氪科技 + 五村村委</strong><br>市场化脑力统筹 + 属地资源辅助，将专业运营能力和村庄真实资源接起来。</p>
+                    </article>
+                    <article class="panel">
+                        <div class="big-number">2</div>
+                        <h3>下级执行</h3>
+                        <p data-editable><strong>企业/商户 + 村民群体</strong><br>规范经营、个体创业、在地就业，让收益和能力留在村里。</p>
+                    </article>
+                </div>
+                <div class="panel reveal" style="margin-top: 34px;">
+                    <p class="quote-line" data-editable>专业人做专业事：数氪科技大脑，共富公司躯干，集体利益血脉。最终构建五村利益共同体：政府有业绩、企业有利润、村委有收入、村民有就业。</p>
+                </div>
+            </section>
+
+            <section class="slide" data-title="整体运营体系">
+                <div class="meta-top reveal">04 / OPERATING SYSTEM OVERVIEW</div>
+                <div class="track-pill reveal">战略 · 运营 · 能力</div>
+                <h2 class="page-title reveal" data-editable>整体运营体系：两条腿、两个引擎、一个 <span class="title-accent">AI 底座</span></h2>
+                <div class="grid-3 reveal" style="margin-top: 44px;">
+                    <article class="panel" style="min-height: 250px;">
+                        <h3>战略：两条腿走路</h3>
+                        <p data-editable>文旅引流背书 + 农业产业增值，以高频流量带动农产品品牌化与二次溢价。</p>
+                    </article>
+                    <article class="panel" style="min-height: 250px;">
+                        <h3>运营：两个引擎驱动</h3>
+                        <p data-editable>空间运营 + 内容运营，一个负责资产转译，一个负责常态化吸引与交易。</p>
+                    </article>
+                    <article class="panel" style="min-height: 250px;">
+                        <h3>能力：一个AI底座支撑</h3>
+                        <p data-editable>将策划、知识、财务、招商、复盘沉淀为低成本可复制的工作流。</p>
+                    </article>
+                </div>
+                <div class="tool-grid reveal">
+                    <button class="tool-card" data-demo="qianxiang">
+                        <span class="tool-num">01</span>
+                        <h3>潜象文旅运营平台</h3>
+                        <p>项目建档、资源评级、运营诊断与下一步建议。</p>
+                        <span class="jump">点击演示</span>
+                    </button>
+                    <a class="tool-card" href="yonghu_summer_html/index.html" target="_blank">
+                        <span class="tool-num">02</span>
+                        <h3>AI 活动执行</h3>
+                        <p>活动IP、视觉、方案、物料、排期、风控一周成型。</p>
+                        <span class="jump">打开页面</span>
+                    </a>
+                    <button class="tool-card" data-demo="rag">
+                        <span class="tool-num">03</span>
+                        <h3>五村 RAG 知识库</h3>
+                        <p>让招商、活动、政府汇报共用同一事实底座。</p>
+                        <span class="jump">点击演示</span>
+                    </button>
+                    <button class="tool-card" data-demo="accounting">
+                        <span class="tool-num">04</span>
+                        <h3>AI 自动记账</h3>
+                        <p>OCR识别、分类、凭证、看板，人工复核后入账。</p>
+                        <span class="jump">点击演示</span>
+                    </button>
+                    <a class="tool-card" href="space-awakening-admin/index.html" target="_blank">
+                        <span class="tool-num">05</span>
+                        <h3>乡居宝资源台</h3>
+                        <p>闲置空间建档、一房一策、成熟度分级与线索追踪。</p>
+                        <span class="jump">打开页面</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="slide" data-title="战略展开">
+                <div class="meta-top reveal">05 / STRATEGY</div>
+                <div class="track-pill reveal">两条腿走路</div>
+                <h2 class="page-title reveal" data-editable>体系展开一：文旅引流背书 + 农业产业增值</h2>
+                <div class="two-leg reveal">
+                    <article class="panel leg-card">
+                        <h3>文旅引流背书</h3>
+                        <p data-editable>锚定永湖五村纯正的在地乡村文化与景观，打造稻田观光小火车等核心节点，明确其为纯观光体验而非交通工具。全域采用清晰的物理指示牌，规避无法落地的 AR/VR 展示，确保游客体验稳定。</p>
+                        <div class="chip-row" style="margin-top: 30px;">
+                            <span class="chip">上排古堡</span><span class="chip">大坑水库</span><span class="chip">稻田小火车</span><span class="chip">凤鸣驿站</span>
+                        </div>
+                        <div class="leg-visual">流量</div>
+                    </article>
+                    <article class="panel leg-card">
+                        <h3>农业产业增值</h3>
+                        <p data-editable>以文旅高频流量为农业导流，推动凤咀莲子、大坑柠檬、吊沥慈姑等特色农产品深加工与品牌化，实现二次溢价。</p>
+                        <div class="chip-row" style="margin-top: 30px;">
+                            <span class="chip">凤咀莲子</span><span class="chip">大坑柠檬</span><span class="chip">吊沥慈姑</span><span class="chip">在地品牌</span>
+                        </div>
+                        <div class="leg-visual">增值</div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" data-title="空间运营引擎">
+                <div class="meta-top reveal">06 / SPACE ENGINE</div>
+                <div class="track-pill reveal">空间资产翻译官</div>
+                <h2 class="page-title reveal" data-editable>体系展开二：把沉睡农房转化为<span class="title-accent">准商业资产</span></h2>
+                <div class="grid-3 reveal" style="margin-top: 46px;">
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>核心定位</h3>
+                        <p data-editable>充当空间资产翻译官，将非标的沉睡农房、厂房、院落转化为产权清晰、条件明确、可招商沟通的资产卡。</p>
+                    </article>
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>标准前置</h3>
+                        <p data-editable>实施“掐尖排雷”，只选前20%无争议优质院子，严格落实“三通一平”的底线交付标准。</p>
+                    </article>
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>机制保障</h3>
+                        <p data-editable>建立三道防火墙，采用背靠背签约模式严禁私下交易，防范坐地起价与烂尾跑路风险。</p>
+                    </article>
+                </div>
+                <div class="firewall reveal">
+                    <article class="panel"><h3>权属防火墙</h3><p>先核产权、许可、边界，C类资源只进内部库，不直接招商。</p></article>
+                    <article class="panel"><h3>交易防火墙</h3><p>统一入口、背靠背签约，避免投资人与房东绕开运营主体。</p></article>
+                    <article class="panel"><h3>交付防火墙</h3><p>水、电、路、场地平整先达底线，再进入商业包装和推介。</p></article>
+                </div>
+            </section>
+
+            <section class="slide" data-title="内容运营引擎">
+                <div class="meta-top reveal">07 / CONTENT ENGINE</div>
+                <div class="track-pill reveal">常态化内容流转</div>
+                <h2 class="page-title reveal" data-editable>体系展开三：从静态展示馆升级为<span class="title-accent">动态流动剧场</span></h2>
+                <div class="grid-3 reveal" style="margin-top: 42px;">
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>空间重塑</h3>
+                        <p data-editable>依托凤咀特色农产品交易中心，从陈列型空间升级为五村“产业大脑”和活动首发场。</p>
+                    </article>
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>活动常态化</h3>
+                        <p data-editable>摆脱单一花期依赖，策划“一村一季、单品周”等常态化运营活动，实现全域内容流转。</p>
+                    </article>
+                    <article class="panel" style="min-height: 300px;">
+                        <h3>产品赛马机制</h3>
+                        <p data-editable>拒绝大锅饭式陈列，通过品质感、文化性、市场力三大维度评选首席明星单品。</p>
+                    </article>
+                </div>
+                <div class="race-lane reveal">
+                    <article class="panel"><h3>品质感</h3><p>包装、口感、稳定供应与现场体验。</p></article>
+                    <article class="panel"><h3>文化性</h3><p>能否讲出村庄、季节、手艺和人物故事。</p></article>
+                    <article class="panel"><h3>市场力</h3><p>复购、客单价、传播素材与渠道适配。</p></article>
+                </div>
+            </section>
+
+            <section class="slide" data-title="AI底座">
+                <div class="meta-top reveal">08 / AI FOUNDATION</div>
+                <div class="track-pill reveal">一个AI底座支撑</div>
+                <h2 class="page-title reveal" data-editable>体系展开四：AI 让极简团队拥有<span class="title-accent">复合运营能力</span></h2>
+                <div class="grid-3 reveal" style="margin-top: 44px;">
+                    <article class="panel" style="min-height: 410px;">
+                        <h3>知识协同</h3>
+                        <p data-editable>部署内部五村 RAG 知识底座，严格聚焦五村历史、景观及特色农产品，确保招商、活动对外输出一致。</p>
+                    </article>
+                    <article class="panel" style="min-height: 410px;">
+                        <h3>高效执行</h3>
+                        <p data-editable>核心活动交付周期从 30 天缩短至 7 天。AI 负责高频脑力生产；人工专注实地核验与现场决策。</p>
+                    </article>
+                    <article class="panel" style="min-height: 410px;">
+                        <h3>数字赋能</h3>
+                        <p data-editable>结合 OCR 自动记账与“乡居宝”平台，将账务、线索等运营动作转化为可视化数据看板。</p>
+                    </article>
+                </div>
+                <div class="grid-3 reveal" style="margin-top: 28px;">
+                    <div class="metric"><b>7天</b><span>核心活动交付包成型</span></div>
+                    <div class="metric"><b>5类</b><span>AI运营工作流沉淀</span></div>
+                    <div class="metric"><b>150+</b><span>来源文件/资产进入知识索引口径</span></div>
+                </div>
+            </section>
+
+            <section class="slide" data-title="运营成果">
+                <div class="meta-top reveal">09 / OPERATING RESULTS</div>
+                <div class="track-pill reveal">自我造血 · 落到实处</div>
+                <h2 class="page-title reveal" data-editable>运营成果展示：真实交易、真实台账、真实闭环</h2>
+                <div class="grid-4 reveal" style="margin-top: 42px;">
+                    <div class="metric"><b>[待补]</b><span>累计策划并成功举办活动数量</span></div>
+                    <div class="metric"><b>[待补]</b><span>直接/间接带动村民就业人数</span></div>
+                    <div class="metric"><b>840笔</b><span>凤鸣驿站 33 个营业日真实交易记录</span></div>
+                    <div class="metric"><b>¥27,019.60</b><span>凤鸣驿站单体经营台账收入</span></div>
+                </div>
+                <div class="grid-2 reveal" style="margin-top: 40px;">
+                    <article class="panel" style="min-height: 330px;">
+                        <h3>台账口径</h3>
+                        <ul>
+                            <li data-editable>区间：2026年3月7日至5月7日，共33个营业日。</li>
+                            <li data-editable>5月1日单日收入 ¥9,725.12，交易297笔。</li>
+                            <li data-editable>840 是交易笔数，不是游客人数。</li>
+                        </ul>
+                    </article>
+                    <article class="panel" style="min-height: 330px;">
+                        <h3>参赛表达边界</h3>
+                        <ul>
+                            <li data-editable>¥27,019.60 为凤鸣驿站单体台账，非五村总营收。</li>
+                            <li data-editable>村民就业、活动数量、农产品销售等高权重数据需要赛前补齐。</li>
+                            <li data-editable>没有核实的数据宁可写“持续统计”，不编造带动数字。</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" data-title="三年规划">
+                <div class="meta-top reveal">10 / THREE-YEAR ROADMAP</div>
+                <div class="track-pill reveal">跑通 · 规模化 · 复制</div>
+                <h2 class="page-title reveal" data-editable>发展规划：三年走完整村运营能力曲线</h2>
+                <div class="timeline reveal">
+                    <article class="year-card">
+                        <div class="year">2026</div>
+                        <h3>跑通闭环</h3>
+                        <p data-editable>跑通五村一盘棋，补齐共富数据，将 AI 流程全面沉淀为 SOP。</p>
+                    </article>
+                    <article class="year-card">
+                        <div class="year">2027</div>
+                        <h3>规模化扩张</h3>
+                        <p data-editable>形成标准文旅产品与农产品矩阵，节庆常态化，建立完善的月度经营看板。</p>
+                    </article>
+                    <article class="year-card">
+                        <div class="year">2028</div>
+                        <h3>模式复制</h3>
+                        <p data-editable>整体输出“组织 + AI + 平台 + SOP”的成熟强村公司运营方案。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" data-title="资金用途">
+                <div class="meta-top reveal">11 / FUNDING PLAN</div>
+                <div class="track-pill reveal">全周期赋能</div>
+                <h2 class="page-title reveal" data-editable>扶持资金用途规划：投入到可验证、可复用的运营能力</h2>
+                <div class="fund-grid reveal">
+                    <article class="panel fund-card">
+                        <div class="amount">01</div>
+                        <h3>基础设施与空间活化</h3>
+                        <p data-editable>用于首批闲置农房“三通一平”基础整备、村容微改造以及公共物理导览牌体系建设。</p>
+                    </article>
+                    <article class="panel fund-card">
+                        <div class="amount">02</div>
+                        <h3>内容孵化与村民赋能</h3>
+                        <p data-editable>用于特色农产品精包装升级、在地品牌设计孵化，以及村民服务接待、农事体验等技能培训。</p>
+                    </article>
+                    <article class="panel fund-card">
+                        <div class="amount">03</div>
+                        <h3>数字化底座与AI提效</h3>
+                        <p data-editable>部署村级 AI 乡居宝资产平台、财务凭证自动化审核系统，建立长期经营与共富数字看板。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide title-slide" data-title="结束页">
+                <div class="meta-top reveal">13 / THE FIELD IS THE FUTURE</div>
+                <div class="track-pill reveal">五村共富 · 模式复制</div>
+                <svg class="path-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+                    <path class="mint-path" d="M175 786 C 470 626, 790 620, 1030 708 S 1430 832, 1742 610" />
+                    <path d="M690 675 C 900 540, 1180 522, 1415 574 S 1660 630, 1768 540" />
+                </svg>
+                <span class="dot" style="left: 168px; top: 778px;"></span>
+                <span class="dot" style="left: 1760px; top: 532px;"></span>
+                <div class="hero-block">
+                    <div class="kicker reveal" data-editable>让专业能力留在乡村</div>
+                    <h1 class="main-title reveal" data-editable>站在田野，<span>解码未来</span></h1>
+                    <h2 class="sub-title reveal" data-editable>乡村不是落后的代名词，而是未来十五年中国最大的经济增量场。</h2>
+                    <div class="gold-rule reveal"></div>
+                    <p class="lead-copy reveal" data-editable>输出“组织 + 平台 + AI + SOP”的标准化整村运营解决方案，把真实运营、集体收益、AI能力与村民机会，沉淀成可复制的强村公司模式。</p>
+                </div>
+                <div class="bottom-villages reveal">凤咀村 · 大坑村 · 彩一村 · 彩二村 · 吊沥村</div>
+                <div class="company-mark reveal">
+                    <strong data-editable>惠州市五村联动文旅产业发展有限公司</strong>
+                    <span>ORGANIZATION · PLATFORM · AI · SOP</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="demo-overlay" id="demoOverlay">
+        <div class="demo-window">
+            <div class="demo-head">
+                <h2 id="demoTitle">AI 工具演示</h2>
+                <button class="close-demo" id="closeDemo">×</button>
+            </div>
+            <div class="demo-body" id="demoBody"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.currentSlide = 0;
+                this.stage = document.getElementById('deckStage');
+                this.menuPanel = document.getElementById('menuPanel');
+                this.progressBar = document.getElementById('progressBar');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.setupStageScale();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupWheelNav();
+                this.setupMenu();
+                this.setupToolDemos();
+                this.showSlide(0);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (document.body.classList.contains('editing')) return;
+                    if (document.getElementById('demoOverlay').classList.contains('show')) {
+                        if (e.key === 'Escape') document.getElementById('demoOverlay').classList.remove('show');
+                        return;
+                    }
+                    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
+                        e.preventDefault();
+                        this.next();
+                    }
+                    if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+                        e.preventDefault();
+                        this.prev();
+                    }
+                    if (e.key === 'Home') this.showSlide(0);
+                    if (e.key === 'End') this.showSlide(this.slides.length - 1);
+                });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                let startY = 0;
+                window.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+                window.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+                        dx < 0 ? this.next() : this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            setupWheelNav() {
+                let lastWheel = 0;
+                window.addEventListener('wheel', (e) => {
+                    const now = Date.now();
+                    if (now - lastWheel < 700) return;
+                    if (Math.abs(e.deltaY) < 24) return;
+                    lastWheel = now;
+                    e.deltaY > 0 ? this.next() : this.prev();
+                }, { passive: true });
+            }
+
+            setupMenu() {
+                const toggle = document.getElementById('menuToggle');
+                toggle.addEventListener('click', () => this.menuPanel.classList.toggle('show'));
+                this.menuPanel.innerHTML = this.slides.map((slide, index) => {
+                    const title = slide.dataset.title || `第 ${index + 1} 页`;
+                    return `<button data-index="${index}">${String(index + 1).padStart(2, '0')} · ${title}</button>`;
+                }).join('');
+                this.menuPanel.addEventListener('click', (e) => {
+                    const button = e.target.closest('button[data-index]');
+                    if (!button) return;
+                    this.showSlide(Number(button.dataset.index));
+                    this.menuPanel.classList.remove('show');
+                });
+            }
+
+            setupToolDemos() {
+                const demos = {
+                    qianxiang: {
+                        title: '潜象文旅运营平台 · 项目诊断演示',
+                        query: '输入：永湖五村资源资料、活动记录、农产品信息、空间资产线索。',
+                        result: ['输出统一项目档案：自然、文化、建筑、物产、IP、传播、团队、市场。', '自动识别优先级：凤咀门户、大坑生态、吊沥农品、彩一服务、彩二庭院。', '生成下一步建议：先跑通核心游线与资产卡，再沉淀招商和复购数据。']
+                    },
+                    rag: {
+                        title: '五村 RAG 知识库 · 来源约束演示',
+                        query: '提问：凤咀村适合承接哪些活动和招商业态？',
+                        result: ['基于来源：上排古堡、开元堂、皆歌、麒麟舞、凤鸣驿站、农产品交易中心。', '回答：适合文化接待、非遗演出、市集、亲子研学、农产品首发和游客集散。', '风控：对外招商前需核验停车、消防、噪音、摊位动线与村民协同。']
+                    },
+                    accounting: {
+                        title: 'AI 自动记账 · OCR + 人工复核演示',
+                        query: '上传：微信/支付宝流水、小票、收款截图。',
+                        result: ['OCR提取：日期、金额、收支方向、支付方式、交易摘要。', '自动分类：饮品店、小火车、农特产品、公共运营、不确定项。', '复核入账：不确定记录进入人工复核队列，生成日汇总、凭证与经营看板。']
+                    }
+                };
+                const overlay = document.getElementById('demoOverlay');
+                const title = document.getElementById('demoTitle');
+                const body = document.getElementById('demoBody');
+                document.querySelectorAll('[data-demo]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        const demo = demos[button.dataset.demo];
+                        title.textContent = demo.title;
+                        body.innerHTML = `
+                            <div class="demo-query">
+                                <b>演示输入</b>
+                                <p>${demo.query}</p>
+                                <div class="chip-row" style="margin-top: 26px;">
+                                    <span class="chip">真实资料</span>
+                                    <span class="chip">来源约束</span>
+                                    <span class="chip">人工复核</span>
+                                </div>
+                            </div>
+                            <div class="demo-result">
+                                <b>系统输出</b>
+                                <ul>${demo.result.map(item => `<li>${item}</li>`).join('')}</ul>
+                            </div>
+                        `;
+                        overlay.classList.add('show');
+                    });
+                });
+                document.getElementById('closeDemo').addEventListener('click', () => overlay.classList.remove('show'));
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) overlay.classList.remove('show');
+                });
+            }
+
+            showSlide(index) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === this.currentSlide);
+                    slide.classList.toggle('visible', i === this.currentSlide);
+                });
+                const ratio = ((this.currentSlide + 1) / this.slides.length) * 100;
+                this.progressBar.style.width = `${ratio}%`;
+                this.slideCounter.textContent = `${String(this.currentSlide + 1).padStart(2, '0')} / ${String(this.slides.length).padStart(2, '0')}`;
+                this.menuPanel.querySelectorAll('button').forEach((button, i) => {
+                    button.classList.toggle('active', i === this.currentSlide);
+                });
+            }
+
+            next() { this.showSlide(this.currentSlide + 1); }
+            prev() { this.showSlide(this.currentSlide - 1); }
+        }
+
+        /* ===========================================
+           INLINE EDITING CONTROLLER
+           =========================================== */
+        class InlineEditor {
+            constructor() {
+                this.isActive = false;
+                this.storageKey = 'yonghu-frontend-slides-dark-edits-v1';
+                this.editables = Array.from(document.querySelectorAll('[data-editable]'));
+                this.restore();
+                this.setupToggle();
+            }
+
+            setupToggle() {
+                const hotzone = document.getElementById('editHotzone');
+                const editToggle = document.getElementById('editToggle');
+                let hideTimeout = null;
+
+                editToggle.addEventListener('click', () => this.toggleEditMode());
+                hotzone.addEventListener('click', () => this.toggleEditMode());
+                hotzone.addEventListener('mouseenter', () => {
+                    clearTimeout(hideTimeout);
+                    editToggle.classList.add('show');
+                });
+                hotzone.addEventListener('mouseleave', () => {
+                    hideTimeout = setTimeout(() => {
+                        if (!this.isActive) editToggle.classList.remove('show');
+                    }, 400);
+                });
+                editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+                editToggle.addEventListener('mouseleave', () => {
+                    hideTimeout = setTimeout(() => {
+                        if (!this.isActive) editToggle.classList.remove('show');
+                    }, 400);
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                        this.toggleEditMode();
+                    }
+                    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && this.isActive) {
+                        e.preventDefault();
+                        this.save();
+                    }
+                });
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                document.body.classList.toggle('editing', this.isActive);
+                document.getElementById('editToggle').classList.toggle('active', this.isActive);
+                document.getElementById('editToggle').classList.add('show');
+                this.editables.forEach((element) => {
+                    element.contentEditable = this.isActive ? 'true' : 'false';
+                });
+                if (!this.isActive) this.save();
+            }
+
+            save() {
+                const data = this.editables.map((element) => element.innerHTML);
+                localStorage.setItem(this.storageKey, JSON.stringify(data));
+            }
+
+            restore() {
+                try {
+                    const data = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+                    data.forEach((html, index) => {
+                        if (this.editables[index]) this.editables[index].innerHTML = html;
+                    });
+                } catch (error) {
+                    console.warn('No saved edits restored', error);
+                }
+            }
+        }
+
+        /* ===========================================
+           INITIALIZE
+           =========================================== */
+        const presentation = new SlidePresentation();
+        const editor = new InlineEditor();
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>凤驰山湖·自由之境 主视觉</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #f6eedb;
+      font-family: "PingFang SC", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+    }
+    .kv {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: url("../assets/yonghu-main-kv-16x9-final-bg.png") center / cover no-repeat;
+      color: #213225;
+    }
+    .kv::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(248, 239, 211, .95) 0%, rgba(248, 239, 211, .78) 25%, rgba(248, 239, 211, .18) 49%, rgba(248, 239, 211, 0) 70%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(74,72,40,.12));
+    }
+    .kv::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(0deg, rgba(36,45,30,.24), rgba(36,45,30,0));
+    }
+    .content {
+      position: absolute;
+      left: 108px;
+      top: 108px;
+      width: 650px;
+      z-index: 1;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 34px;
+      color: #c06d2a;
+      font-family: "PingFang SC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    .kicker::before {
+      content: "";
+      width: 72px;
+      height: 4px;
+      background: #c06d2a;
+    }
+    h1 {
+      margin: 0;
+      font-size: 134px;
+      line-height: .96;
+      letter-spacing: .02em;
+      font-weight: 900;
+      color: #1f3425;
+      text-shadow: 0 5px 22px rgba(255,255,255,.38);
+    }
+    .sub {
+      margin: 38px 0 0;
+      color: #315f3b;
+      font-family: "PingFang SC", sans-serif;
+      font-size: 38px;
+      line-height: 1.45;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .series {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 42px;
+      font-family: "PingFang SC", sans-serif;
+    }
+    .pill {
+      padding: 14px 22px;
+      border: 1px solid rgba(49,95,59,.28);
+      background: rgba(255,253,243,.62);
+      color: #315f3b;
+      font-size: 22px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+    .meta {
+      position: absolute;
+      left: 110px;
+      bottom: 96px;
+      z-index: 1;
+      max-width: 760px;
+      color: rgba(33,50,37,.78);
+      font-family: "PingFang SC", sans-serif;
+      font-size: 24px;
+      line-height: 1.75;
+      font-weight: 650;
+    }
+    .seal {
+      position: absolute;
+      left: 632px;
+      top: 120px;
+      z-index: 1;
+      width: 82px;
+      height: 82px;
+      border: 4px solid #ba4f2b;
+      color: #ba4f2b;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.08;
+      transform: rotate(4deg);
+      opacity: .86;
+    }
+  </style>
+</head>
+<body>
+  <main class="kv">
+    <section class="content">
+      <div class="kicker">2026 三季度暑假活动集</div>
+      <div class="seal">多彩<br>永湖</div>
+      <h1>凤驰山湖<br>自由之境</h1>
+      <p class="sub">夏日永湖畅玩季</p>
+      <div class="series">
+        <span class="pill">稻浪寻趣</span>
+        <span class="pill">山湖竞速</span>
+        <span class="pill">古堡露营</span>
+      </div>
+    </section>
+    <p class="meta">凤鸣驿站 × 上排古堡 × 大坑水库环湖绿道<br>以收稻谷体验为主打，串联稻田小火车、凤鸣市集、星空电影与五村在地风物</p>
+  </main>
+</body>
+</html>

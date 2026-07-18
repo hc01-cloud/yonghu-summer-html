@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>永湖空间唤醒 · 资源管理台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p>多彩永湖 · 五村共富</p>
+      <h1>空间唤醒资源管理台</h1>
+    </div>
+    <div class="top-actions">
+      <button class="secondary" id="importBtn">导入数据</button>
+      <button class="secondary" id="exportBtn">导出云端数据</button>
+      <button id="newBtn">＋ 新增资源</button>
+      <input id="importFile" type="file" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats"></section>
+
+    <section class="workflow">
+      <span>① 现场采集</span><b>→</b>
+      <span>② 系统包装</span><b>→</b>
+      <span>③ 权属审核</span><b>→</b>
+      <span>④ 公开发布</span><b>→</b>
+      <span>⑤ 预约考察</span>
+    </section>
+
+    <section class="toolbar">
+      <div class="filters">
+        <select id="villageFilter">
+          <option value="">全部村庄</option>
+          <option>凤咀村</option><option>大坑村</option><option>吊沥村</option>
+          <option>彩一村</option><option>彩二村</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">全部状态</option>
+          <option value="draft">采集中</option>
+          <option value="review">待审核</option>
+          <option value="published">已发布</option>
+          <option value="offline">已下架</option>
+        </select>
+        <input id="searchInput" placeholder="搜索名称、编号、业态">
+      </div>
+      <p>数据默认保存在当前浏览器。完成审核后导出 JSON，可导入 CloudBase。</p>
+    </section>
+
+    <section class="resource-grid" id="resourceGrid"></section>
+  </main>
+
+  <dialog id="editor">
+    <form method="dialog" id="resourceForm">
+      <div class="dialog-head">
+        <div>
+          <p>RESOURCE DOSSIER</p>
+          <h2 id="editorTitle">新增空间资源</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeEditor">×</button>
+      </div>
+
+      <nav class="form-tabs">
+        <button type="button" class="active" data-tab="collection">现场采集</button>
+        <button type="button" data-tab="package">商业包装</button>
+        <button type="button" data-tab="review">审核发布</button>
+      </nav>
+
+      <div class="form-panel active" data-panel="collection">
+        <div class="form-grid">
+          <label>资源编号<input name="id" required placeholder="如 YH-CY-001"></label>
+          <label>资源名称<input name="name" required placeholder="如 彩一村闲置厂房"></label>
+          <label>所属村
+            <select name="village" required>
+              <option value="">请选择</option>
+              <option>凤咀村</option><option>大坑村</option><option>吊沥村</option>
+              <option>彩一村</option><option>彩二村</option>
+            </select>
+          </label>
+          <label>空间类型
+            <select name="type" required>
+              <option>闲置老屋</option><option>闲置厂房</option><option>公共场地</option>
+              <option>农田果园</option><option>生态节点</option><option>商业物业</option>
+            </select>
+          </label>
+          <label>建筑/占地面积<input name="area" placeholder="实测数据或“待实测”"></label>
+          <label>具体位置<input name="location" placeholder="村、小组、道路、定位说明"></label>
+          <label class="wide">权属情况<textarea name="ownership" placeholder="产权人、材料情况、可使用期限；未核实必须写待核验"></textarea></label>
+          <label>道路条件<input name="road" placeholder="车辆可达性、道路宽度"></label>
+          <label>水电条件<input name="waterPower" placeholder="容量、接入距离或待核验"></label>
+          <label>停车条件<input name="parking" placeholder="现有车位或临停方案"></label>
+          <label>消防/安全<input name="fireSafety" placeholder="现状与待评估事项"></label>
+          <label class="wide">现场照片链接<textarea name="photos" placeholder="每行一个图片链接；首张作为封面"></textarea></label>
+          <label class="wide">限制条件与当前卡点<textarea name="blockers" placeholder="每行一项，如：需完成建筑安全评估"></textarea></label>
+        </div>
+      </div>
+
+      <div class="form-panel" data-panel="package">
+        <div class="ai-bar">
+          <div>
+            <b>商业资产包装助手</b>
+            <span>根据采集信息生成初稿，必须经过人工审核后才能发布。</span>
+          </div>
+          <button type="button" id="generateBtn">生成一房一策</button>
+        </div>
+        <div class="form-grid">
+          <label class="wide">商业定位<textarea name="positioning" placeholder="该空间在五村联动中的经营角色"></textarea></label>
+          <label class="wide">核心亮点<textarea name="highlights" placeholder="每行一项"></textarea></label>
+          <label class="wide">推荐业态<textarea name="recommendedFormats" placeholder="每行一项"></textarea></label>
+          <label class="wide">合作方式<textarea name="cooperationModes" placeholder="每行一项"></textarea></label>
+          <label>投资强度建议<input name="investmentLevel" placeholder="轻投入试营 / 中等投入 / 重资产"></label>
+          <label>资源标签<input name="tags" placeholder="用顿号或逗号分隔"></label>
+          <label class="wide">对外招商标题<input name="marketingTitle" placeholder="系统生成后可人工修改"></label>
+          <label class="wide">对外展示摘要<textarea name="marketingSummary" placeholder="适合小程序资源卡的简短说明"></textarea></label>
+        </div>
+      </div>
+
+      <div class="form-panel" data-panel="review">
+        <div class="review-grid">
+          <label>成熟度等级
+            <select name="level">
+              <option value="C">C类 · 储备孵化</option>
+              <option value="B">B类 · 整改后可招商</option>
+              <option value="A">A类 · 可立即招商</option>
+            </select>
+          </label>
+          <label>当前流程状态
+            <select name="publishStatus">
+              <option value="draft">采集中</option>
+              <option value="review">待审核</option>
+              <option value="published">已发布</option>
+              <option value="offline">已下架</option>
+            </select>
+          </label>
+          <label>采集负责人<input name="collector" placeholder="姓名"></label>
+          <label>审核负责人<input name="reviewer" placeholder="姓名"></label>
+          <label class="wide check">
+            <input type="checkbox" name="ownershipChecked">
+            <span>权属、边界和可使用期限已经人工核验</span>
+          </label>
+          <label class="wide check">
+            <input type="checkbox" name="publicInfoChecked">
+            <span>面积、基础设施、合作条件和限制信息可以对外公开</span>
+          </label>
+          <label class="wide check">
+            <input type="checkbox" name="riskChecked">
+            <span>不存在未经确认的政策、收益、租金、产权或建设承诺</span>
+          </label>
+          <label class="wide">审核意见<textarea name="reviewNotes" placeholder="未通过项、需补资料事项"></textarea></label>
+          <label class="wide">公开声明<textarea name="verification">样板资源·合作条件以现场核验和正式协议为准</textarea></label>
+        </div>
+        <div class="publish-warning" id="publishWarning">
+          A类发布必须完成三项人工核验；B/C类可以展示，但必须清楚披露限制和前置条件。
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="danger" id="deleteBtn">删除资源</button>
+        <span></span>
+        <button type="button" class="secondary" id="saveDraftBtn">保存草稿</button>
+        <button type="submit">保存资源</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="emptyTemplate">
+    <div class="empty">
+      <b>还没有符合条件的资源</b>
+      <span>先新增一处空间，从真实采集开始。</span>
+    </div>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>

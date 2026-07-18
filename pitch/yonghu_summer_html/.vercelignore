@@ -1,0 +1,6 @@
+qa
+assets/reference-heic
+verify-render.mjs
+process-project-images.py
+main_visual/render-kv.mjs
+main_visual/render-kv-pil.py

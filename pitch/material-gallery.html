@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 视觉配合 · 五村活动物料视觉库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#061b14; --deep2:#0a281c; --green:#103722;
+    --mint:#9fe7c1; --paper:#eef8ee; --paper-dim:rgba(238,248,238,.72);
+    --gold:#d4af5f; --gold-bright:#f2d995; --line:rgba(219,191,122,.26);
+    --card:rgba(239,248,232,.05); --card-strong:rgba(239,248,232,.09);
+    --serif:'Noto Serif SC',serif; --sans:'Noto Sans SC',sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--sans); color:var(--paper); min-height:100vh;
+    background:
+      radial-gradient(circle at 78% 8%, rgba(210,181,105,.10) 0, transparent 34%),
+      radial-gradient(circle at 12% 88%, rgba(73,207,145,.12) 0, transparent 36%),
+      linear-gradient(150deg,#061811 0%,#0a281c 50%,#071911 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1400px;margin:0 auto;padding:64px 48px 96px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+  .eyebrow{color:var(--mint);font-family:var(--mono);font-size:15px;letter-spacing:6px;text-transform:uppercase;margin-bottom:16px}
+  h1{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.15;color:var(--paper)}
+  h1 span{color:var(--gold)}
+  .sub{margin-top:18px;max-width:760px;color:var(--paper-dim);font-size:19px;line-height:1.7;font-weight:500}
+  .back{flex-shrink:0;margin-top:8px;display:inline-flex;align-items:center;height:46px;padding:0 24px;border:1px solid var(--line);border-radius:999px;color:var(--gold-bright);font-weight:700;font-size:15px;letter-spacing:1px;text-decoration:none;background:rgba(23,52,36,.4);transition:.2s}
+  .back:hover{border-color:var(--gold);background:rgba(23,52,36,.7)}
+  .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:40px 0 8px;opacity:.5}
+  .group{margin-top:64px}
+  .group-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+  .group-tag{font-family:var(--mono);color:var(--gold);font-size:15px;letter-spacing:3px}
+  .group-head h2{font-family:var(--serif);font-weight:900;font-size:34px;color:var(--gold-bright)}
+  .group-head em{font-style:normal;color:var(--paper-dim);font-size:17px;font-weight:600}
+  .masonry{column-count:3;column-gap:22px}
+  @media(max-width:1080px){.masonry{column-count:2}}
+  @media(max-width:680px){.masonry{column-count:1}.wrap{padding:40px 22px 64px}h1{font-size:38px}}
+  figure{break-inside:avoid;margin:0 0 22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--card-strong),var(--card));box-shadow:0 20px 60px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .28s}
+  figure:hover{transform:translateY(-6px);border-color:rgba(242,217,149,.6)}
+  figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figcaption{padding:14px 20px 16px;font-size:16px;font-weight:700;color:var(--paper);border-top:1px solid rgba(219,191,122,.16)}
+  figcaption small{display:block;margin-top:3px;color:var(--paper-dim);font-size:13px;font-weight:500;letter-spacing:1px}
+  .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:40px;background:rgba(4,14,9,.94);cursor:zoom-out}
+  .lb.show{display:flex}
+  .lb img{max-width:96%;max-height:94vh;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .lb-close{position:fixed;top:24px;right:36px;color:var(--paper);font-size:40px;line-height:1;cursor:pointer;opacity:.8}
+  .lb-close:hover{opacity:1}
+  footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);color:var(--paper-dim);font-size:14px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow">AI VISUAL · MATERIAL LIBRARY</div>
+      <h1>AI 视觉配合 · <span>五村活动物料视觉库</span></h1>
+      <p class="sub">活动 IP、主视觉、导视、票务、展板等全套物料，均由 AI 辅助快速生成。极简团队一周内即可产出一场活动的完整视觉包，保持五村品牌统一、内容持续上新。</p>
+    </div>
+    <a class="back" href="javascript:history.back()">← 返回路演</a>
+  </div>
+  <div class="rule"></div>
+
+  <section class="group">
+    <div class="group-head"><span class="group-tag">01 / MAY DAY</span><h2>五一 · 凤鸣古堡 · 百戏新生</h2><em>非遗游园会 · 6 件套物料</em></div>
+    <div class="masonry">
+      <figure><img src="materials/mayday-01-main.jpg" alt="五一活动主视觉"><figcaption>活动主视觉海报<small>凤鸣古堡 · 百戏新生</small></figcaption></figure>
+      <figure><img src="materials/mayday-04-wayfinding.jpg" alt="全域导视系统"><figcaption>全域导视系统<small>物理指示牌 · 游线引导</small></figcaption></figure>
+      <figure><img src="materials/mayday-02-stage-left.jpg" alt="主舞台背景左"><figcaption>主舞台背景 · 左<small>大秀舞台视觉</small></figcaption></figure>
+      <figure><img src="materials/mayday-03-stage-right.jpg" alt="主舞台背景右"><figcaption>主舞台背景 · 右<small>大秀舞台视觉</small></figcaption></figure>
+      <figure><img src="materials/mayday-05-rules.jpg" alt="活动规则"><figcaption>活动规则说明<small>玩法 · 动线 · 须知</small></figcaption></figure>
+      <figure><img src="materials/mayday-06-rules-board.jpg" alt="活动规则展板"><figcaption>活动规则展板<small>现场大幅展板</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="group-tag">02 / CHILDREN'S DAY</span><h2>六一 · 凤鸣于野 · 童趣无限</h2><em>亲子文化寻踪 · 4 件套物料</em></div>
+    <div class="masonry">
+      <figure><img src="materials/child-01-main.jpg" alt="六一活动主视觉"><figcaption>活动主视觉海报<small>凤鸣于野 · 童趣无限</small></figcaption></figure>
+      <figure><img src="materials/child-02-poster.jpg" alt="六一推广海报"><figcaption>活动推广海报<small>社媒 · 传播物料</small></figcaption></figure>
+      <figure><img src="materials/child-03-ticket-front.jpg" alt="亲子套票正面"><figcaption>亲子套票 · 正<small>票务设计</small></figcaption></figure>
+      <figure><img src="materials/child-04-ticket-back.jpg" alt="亲子套票背面"><figcaption>亲子套票 · 背<small>票务设计</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="group-tag">03 / DRAGON BOAT</span><h2>端午 · 非遗节庆</h2><em>4 件套物料</em></div>
+    <div class="masonry">
+      <figure><img src="materials/dragon-01-main.jpg" alt="端午活动主视觉"><figcaption>活动主视觉海报<small>端午节庆</small></figcaption></figure>
+      <figure><img src="materials/dragon-02-map.jpg" alt="端午活动地图"><figcaption>活动地图<small>游园动线导览</small></figcaption></figure>
+      <figure><img src="materials/dragon-04-frame.jpg" alt="端午布景画框"><figcaption>布景画框<small>打卡拍照点</small></figcaption></figure>
+      <figure><img src="materials/dragon-03-rules.jpg" alt="端午活动规则"><figcaption>活动规则说明<small>玩法 · 须知</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="group-tag">04 / SUMMER</span><h2>暑假 · 稻浪生活节</h2><em>3 件套物料</em></div>
+    <div class="masonry">
+      <figure><img src="materials/summer-01-main.jpg" alt="暑假活动主视觉"><figcaption>活动主视觉海报<small>稻浪生活节</small></figcaption></figure>
+      <figure><img src="materials/summer-02-board.jpg" alt="暑假活动展板"><figcaption>活动展板<small>现场展示</small></figcaption></figure>
+      <figure><img src="materials/summer-03-recruit.jpg" alt="暑假活动招募"><figcaption>活动招募海报<small>报名 · 招募</small></figcaption></figure>
+    </div>
+  </section>
+
+  <footer>惠州市五村联动文旅产业发展有限公司 · AI 驱动型强村公司整村运营 · 物料视觉均由 AI 辅助生成</footer>
+</div>
+
+<div class="lb" id="lb"><span class="lb-close">×</span><img id="lbimg" alt=""></div>
+<script>
+  const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+  document.querySelectorAll('.masonry img').forEach(i=>{i.addEventListener('click',()=>{lbimg.src=i.src;lb.classList.add('show');});});
+  lb.addEventListener('click',()=>lb.classList.remove('show'));
+</script>
+</body>
+</html>
